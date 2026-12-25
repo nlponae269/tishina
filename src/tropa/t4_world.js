@@ -360,7 +360,7 @@ let chunkQueue = [];
 let OUT_BUILD = null, EXTRA_BUILD = null;
 function keyInChunk(group, x0, z0, x1, z1) { const kp = KEY_POS[WORLD]; if (kp && kp[0] >= x0 && kp[0] < x1 && kp[2] >= z0 && kp[2] < z1) placeKey(group, kp[0], groundH(kp[0], kp[2]) + (kp[1] || 0), kp[2]); }
 function updateChunks(px, pz, force) {
-  if (KV) return;
+  if (KV || CAMPUS) return;
   if (PODEZD) return podUpdate(force);
   if (METRO) return metroUpdate(force);
   const ccx = Math.floor(px / CS), ccz = Math.floor(pz / CS), want = new Set(), R = Q.R; chunkQueue = [];

@@ -44,6 +44,13 @@ if (DVOR) {
   KEY_POS.dvory = homeRoute ? [21.5, 0, -25.5] : [-187.5, 0, 100.5]; window.__game && (window.__game.home = { x: 36, z: 26, n: 'К дому 13' });
   const FINAL = dvLS('dream_final') === '1';
   SPAWN = { x: 8, z: 2, yaw: 0 };                       // спавн — во дворе дома № 13, лицом на север
+  if (campusTrip) {
+    SPAWN = visit === 'sadik' ? {x: -80, z: 34, yaw: Math.PI} : {x: 1008, z: -42, yaw: 0};
+    const coords = ['x', 'z', 'yaw'].map(key => trip.has(key) ? Number(trip.get(key)) : NaN);
+    if (coords.every(Number.isFinite) && Math.max(Math.abs(coords[0]), Math.abs(coords[1])) < WLIM) {
+      SPAWN = {x: coords[0], z: coords[1], yaw: coords[2]};
+    }
+  }
   P.x = SPAWN.x; P.z = SPAWN.z; P.yaw = SPAWN.yaw; P.pitch = 0.04;
   // --- фасады: серый кирпич, окна с тюлем, редкий тёплый свет ---
   // пары окон, как в доме № 13: широкое (3 створки) и узкое (2 створки)
@@ -76,7 +83,17 @@ if (DVOR) {
     { const gr = g.createLinearGradient(0, Y(o.base + 1.6), 0, H); gr.addColorStop(0, 'rgba(60,50,40,0)'); gr.addColorStop(0.45, 'rgba(60,50,40,0.18)'); gr.addColorStop(1, 'rgba(45,38,30,0.5)'); g.fillStyle = gr; g.fillRect(0, Y(o.base + 1.6), W, (o.base + 1.6) * my);
       for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(50,42,34,${0.1 + r() * 0.2})`; const x = r() * W, h = (0.1 + r() * 0.6) * my; g.fillRect(x, H - h, 1 + r() * 3, h); } }
     if (!PB) g.strokeStyle = 'rgba(0,0,0,0.22)'; else g.strokeStyle = 'rgba(0,0,0,0)'; g.lineWidth = 2; for (let f = 0; f <= o.floors; f++) { g.beginPath(); g.moveTo(0, Y(o.base + f * o.fh)); g.lineTo(W, Y(o.base + f * o.fh)); g.stroke(); }
-    const ACC = ['#2f6fb0', '#e08a2a', '#6aa84f', '#c94a3a'];
+    // У 121-й кремовые простенки чередуются с терракотовыми секциями.
+    if (o.campus) {
+      for (let bay = 0; bay < 12; bay++) {
+        g.fillStyle = ['#f0dab2', '#ead0a7', '#cf9374', '#dca486'][bay % 4];
+        g.fillRect(bay * o.cw * mx, 0, o.cw * mx + 1, Y(o.base));
+      }
+      for (let floor = 1; floor <= o.floors; floor++) {
+        g.fillStyle = '#926c57';
+        g.fillRect(0, Y(o.base + floor * o.fh), W, 0.12 * my);
+      }
+    }
     if (o.panel) { const SEC = o.sec || [o.wall];   // секции разного цвета по подъездам, как на фото
       for (let x = 0; x < 36; x += 12) { g.fillStyle = SEC[(x / 12) % SEC.length]; g.fillRect(x * mx, 0, 12 * mx, Y(o.base)); }
       for (let x = 0; x < 36; x += 3) for (let f = 0; f <= o.floors; f++) { g.fillStyle = `rgba(${r() < 0.5 ? '40,35,30' : '255,255,250'},${0.02 + r() * 0.05})`; g.fillRect(x * mx, Y(o.base + (f + 1) * o.fh), 3 * mx, o.fh * my); }
@@ -92,7 +109,6 @@ if (DVOR) {
         else if (r() < 0.3) for (let k = 0; k < 3 + ((r() * 3) | 0); k++) { g.globalAlpha = 0.45; g.fillStyle = ['#6a5450', '#545a66', '#9a968c', '#58605a', '#7a7262'][(r() * 5) | 0]; g.fillRect(lx0 + 8 + r() * (lw - 30), ly0 + 8, 6 + r() * 14, lh * (0.08 + r() * 0.14)); g.globalAlpha = 1; }
         continue; }
       const wm = winW(o, c), tall = false, ww = wm * mx, wh = (tall ? 2.15 : o.wh) * my, x = (c * o.cw + (o.cw - wm) / 2) * mx, y = Y(o.base + f * o.fh + (tall ? 0.1 : o.sill)) - wh;
-      if (o.accent && r() < 0.3) { g.fillStyle = ACC[(r() * 4) | 0]; g.fillRect(c * o.cw * mx + 2, Y(o.base + (f + 1) * o.fh) + 2, o.cw * mx - 4, o.fh * my - 4); }
       g.fillStyle = 'rgba(25,22,18,0.12)'; g.fillRect(x + ww * 0.2, y + wh, ww * 0.6, 14 + r() * 40); if (r() < 0.35) { const sx2 = x + ww * (0.1 + r() * 0.8), sl = 20 + r() * 70, gr2 = g.createLinearGradient(0, y + wh, 0, y + wh + sl); gr2.addColorStop(0, 'rgba(110,60,30,0.35)'); gr2.addColorStop(1, 'rgba(110,60,30,0)'); g.fillStyle = gr2; g.fillRect(sx2, y + wh, 2 + r() * 3, sl); }                          // потёк под подоконником
       const lit = r() < o.lit, t = r(), glow = t < 0.08 ? '#a8c0ff' : t < 0.3 ? '#ffe6c0' : t < 0.7 ? '#ffcf8a' : '#ffbe6a';
       g.fillStyle = o.frame; g.fillRect(x - 4, y - 4, ww + 8, wh + 8);
@@ -161,7 +177,7 @@ if (DVOR) {
   if (!PROTO.m_balc) { mkBalc('m_balc', true); mkBalc('m_balc_o', false); }
   if (!PROTO.m_win) { mkWin('m_win', 1.5, 2); mkWin('m_win2', 1.4, 2); mkWin('m_win3', 2.1, 3); }
   const SCHOOL = facade(53, { wall: '#a8553c', plinth: '#6a6a66', frame: '#e8e4dc', base: 1.0, fh: 3.6, floors: 3, cw: 3, ww: 2.2, wh: 2.2, sill: 0.9, lit: 0.1, balc: false, brick: true, ei: 1.1 });
-  const SCHOOL2 = facade(67, { wall: '#ecebe6', plinth: '#8a8d90', frame: '#3a4046', base: 0.8, fh: 3.6, floors: 3, cw: 3, ww: 2.5, wh: 2.1, sill: 0.9, lit: 0.3, balc: false, accent: true, ei: 1.0 });
+  const SCHOOL2 = facade(67, { wall: '#e9cdaa', plinth: '#957f6c', frame: '#f0e5d7', base: 0.8, fh: 3.6, floors: 3, cw: 3, ww: 1.8, wh: 1.9, sill: 0.95, lit: 0.15, balc: false, campus: true, ei: 1.0 });
   const lampOff = std({ color: 0x9a9a94, roughness: 0.5 });
   const shopGlass = std({ color: 0x555555, emissive: 0xfff4e0, emissiveIntensity: 0.9, map: texFrom(mkCanvas(256, 128, (g, w, h) => { g.fillStyle = '#ddd'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) { g.fillStyle = '#556'; g.fillRect(0, 20 + i * 26, w, 5); for (let k = 0; k < 40; k++) { g.fillStyle = ['#c33', '#3a3', '#dd4', '#36c', '#fff'][(k * 7 + i) % 5]; g.fillRect(k * 6.4 + 1, 8 + i * 26, 4, 12); } } g.fillStyle = 'rgba(0,0,0,0.5)'; for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 4, h); })) });
   shopGlass.emissiveMap = shopGlass.map;
@@ -346,12 +362,30 @@ if (DVOR) {
       for (let k = 0; k < 6; k++) b.box(M.plank, -4.6 - (k % 3) * 0.55, 0.18 + ((k / 3) | 0) * 0.34, -0.6 + (k % 2) * 0.7, 0.5, 0.32, 0.4, shade(0.6 + r() * 0.3));
       b.collide(-0.5, 0, 3.2, 1.15); b.pop(); }
     b.pop(); }
+  function campusDoor(K, id, label, x, z, ry) {
+    const door = K.b.world(x, 0, z);
+    const outside = K.b.world(x, 0, z + 1);
+    const params = new URLSearchParams({ visit: id, from: WORLD, x: outside.x, z: outside.z, yaw: ry + Math.PI });
+    if (heroAge) params.set('age', heroAge);
+    INTER.push({ x: door.x, z: door.z, r: 1.65, group: K.group, label,
+      act: () => goWorld(id, id === 'sadik' ? 'В раздевалке пахнет варежками.' : 'С последней парты тянет мелом.', params) });
+  }
   function schoolBody(K, cx, cz, ry, fac, name, L, D) { const { b, group } = K, Hh = fac === SCHOOL2 ? 0.8 + 3 * 3.6 + 0.5 : 1.0 + 3 * 3.6 + 0.6;
     b.push(cx, 0, cz, ry); b.box(M.conc, 0, Hh / 2, 0, L, Hh, D, fac.userData.wc); b.box(M.conc, 0, Hh + 0.1, 0, L + 0.3, 0.2, D + 0.3, shade(0.4));
     for (const s of [1, -1]) { const g = new THREE.PlaneGeometry(L, Hh); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L, uv.getY(i) * Hh); b.add(fac, g, new THREE.Matrix4().makeRotationY(s > 0 ? 0 : Math.PI).setPosition(0, Hh / 2, s * (D / 2 + 0.02))); }
     b.collide(0, 0, L / 2, D / 2); b.box(M.conc, 0, 3.3, D / 2 + 1.5, 6, 0.25, 3, shade(0.7)); for (const s of [-2.6, 2.6]) b.cyl(M.conc, s, 1.65, D / 2 + 2.7, 0.18, 0.18, 3.3, 10, shade(0.8)); b.box(M.glass, 0, 1.2, D / 2 + 0.03, 2.2, 2.4, 0.04);
-    const sm = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.9), sign(name, fac === SCHOOL2 ? '#2f6fb0' : '#e8e4d8', fac === SCHOOL2 ? '#ffffff' : '#1a3a7a')); const sp = b.world(0, 4.3, D / 2 + 0.04); sm.position.copy(sp); sm.rotation.y = ry; group.add(sm);
-    const dp = b.world(0, 0, D / 2 + 1.4); INTER.push({ x: dp.x, z: dp.z, r: 1.8, group, label: 'E — войти в школу', act: () => goWorld('shkola', fac === SCHOOL2 ? 'Новая школа. Внутри пахнет краской и резиной. Коридоры те же.' : 'Дверь школы не заперта. Уроки давно кончились.') });
+    const sm = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.9), sign(name, fac === SCHOOL2 ? '#f5eadc' : '#e8e4d8', fac === SCHOOL2 ? '#583a28' : '#1a3a7a')); const sp = b.world(0, 4.3, D / 2 + 0.04); sm.position.copy(sp); sm.rotation.y = ry; group.add(sm);
+    if (fac === SCHOOL2) {
+      const copper = lin([0.89, 0.49, 0.27]);
+      for (let i = 0; i < 3; i++)
+        b.box(M.paint, 0, 3.64 + i * 0.11, D / 2 + 0.09, 6 - i * 0.7, 0.06, 0.08, copper);
+      for (const x of [-1.12, 0, 1.12])
+        b.box(M.metal, x, 1.19, D / 2 + 0.09, 0.045, 2.38, 0.07, PAINT.galv);
+      campusDoor(K, 'school121', 'E — войти в школу № 121', 0, D / 2 + 1.4, ry);
+    } else {
+      const dp = b.world(0, 0, D / 2 + 1.4);
+      INTER.push({ x: dp.x, z: dp.z, r: 1.8, group, label: 'E — войти в школу', act: () => goWorld('shkola', 'Дверь школы не заперта. Уроки давно кончились.') });
+    }
     return () => b.pop(); }
   const paverMat = rep(std({ roughness: 0.8, map: texFrom(mkCanvas(256, 256, (g, w, h) => { const r = rng(83); g.fillStyle = '#6a625a'; g.fillRect(0, 0, w, h); for (let y = 0; y < 16; y++) for (let x = 0; x < 8; x++) { g.fillStyle = ['#b8a89a', '#a89688', '#c6b8a8', '#9a7a6a', '#b0a090'][(r() * 5) | 0]; g.fillRect(x * 32 + (y % 2) * 16 + 1, y * 16 + 1, 30, 14); } })) }), 2, 2);
   function kindergarten(K, cx, cz, ry) { const { b, r } = K, L = 40, D = 12, Hh = 0.6 + 2 * 3.3 + 0.5, OR = lin([0.82, 0.42, 0.22]), WH = shade(0.92);
@@ -360,6 +394,12 @@ if (DVOR) {
     b.collide(0, 0, L / 2, D / 2);
     for (const sx of [-13, 0, 13]) { b.box(M.paint, sx, 3.4, D / 2 + 1.2, 3.2, 6.8, 2.4, OR); b.box(M.paint, sx - 1.0, 1.0, D / 2 + 3.0, 1.2, 2.0, 1.4, OR);   // оранжевые лестничные блоки
       for (const q of [-0.5, 0.5]) b.pipe(M.metal, new V3(sx + 1.6 + q * 0.3, 0.2, D / 2 + 4.4), new V3(sx + 1.6 + q * 0.3, 3.6, D / 2 + 1.2), 0.05, WH); b.box(M.paint, sx + 1.6, 1.9, D / 2 + 2.8, 0.5, 0.1, 3.6, WH, Math.atan2(3.4, 3.2)); b.collide(sx, D / 2 + 2.2, 1.9, 2.2); }
+    b.box(M.paint, 6, 1.05, D / 2 + 0.09, 1.4, 2.1, 0.12, PAINT.teal);
+    b.box(M.glass, 6, 1.55, D / 2 + 0.17, 0.94, 0.63, 0.04);
+    b.box(M.metal, 6.46, 0.92, D / 2 + 0.2, 0.08, 0.18, 0.06, PAINT.galv);
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.48), sign('ДЕТСКИЙ САД', '#fff1cb', '#29564d', 512));
+    plaque.position.copy(b.world(6, 2.55, D / 2 + 0.05)); plaque.rotation.y = ry; K.group.add(plaque);
+    campusDoor(K, 'sadik', 'E — войти в детский сад', 6, D / 2 + 1, ry);
     // площадка с плиткой, газон-овал, веранды
     b.box(paverMat, 0, 0.03, D / 2 + 5.7, L - 4, 0.06, 10); const lawn = new THREE.CylinderGeometry(1, 1, 0.08, 24); b.add(M.paint, lawn, new THREE.Matrix4().compose(new V3(-6, 0.06, D / 2 + 7.5), new THREE.Quaternion(), new V3(6.5, 1, 2.6)), lin([0.3, 0.42, 0.2]));
     for (const [px, pc] of [[10, lin([0.55, 0.22, 0.2])], [-16, lin([0.42, 0.24, 0.18])], [3, lin([0.6, 0.6, 0.62])]]) { const pz = D / 2 + 6.5 + r() * 1.5; for (const dx of [-2, 2]) for (const dz of [-1.5, 1.5]) b.box(M.metal, px + dx, 1.2, pz + dz, 0.08, 2.4, 0.08, shade(0.3)); b.box(M.prof, px, 2.45, pz, 4.6, 0.06, 3.6, pc, 0.06); b.collide(px, pz, 2.3, 1.8); }
@@ -546,8 +586,13 @@ if (DVOR) {
   [-97, -57].forEach((z) => SEC(-100, z, 40, Wd, FAC[2], { st: 'Академика Бардина', n: 17 }));
   [-112, -72].forEach((x) => SEC(x, 128, 40, N, FAC[3], { st: 'Академика Бардина', n: 19 }, 5, 11));
   for (const z of [56, 96]) { bld(-80, z - 2, 21, 9); item(-80, z, (K) => kindergarten(K, -80, z, N)); }
-  item(-80, 37, (K) => { const { b } = K; b.push(-80, 0, 37, 0); profFence(b, -30, 30, 0, 0); b.collide(-16.5, 0, 13.5, 0.1); b.collide(16.5, 0, 13.5, 0.1); b.pop();
+  item(-80, 37, (K) => { const { b } = K; b.push(-80, 0, 37, 0); profFence(b, -30, -3, 0, 0); profFence(b, 3, 30, 0, 0); b.collide(-16.5, 0, 13.5, 0.1); b.collide(16.5, 0, 13.5, 0.1); b.pop();
     for (const sx of [-110, -50]) { b.push(sx, 0, 37, Math.PI / 2); profFence(b, -75, 0, 0, 0); b.collide(-37.5, 0, 37.5, 0.1); b.pop(); } });
+  item(-80, 38, ({b}) => {
+    b.box(paverMat, -80, 0.045, 36.1, 1.65, 0.09, 5);
+    b.box(paverMat, -83, 0.05, 38.6, 7.65, 0.09, 1.65);
+    b.box(paverMat, -86, 0.055, 44.1, 1.65, 0.09, 11);
+  });
   bld(-58, 24, 10, 6); item(-58, 24, (K) => pavilion(K, -58, 24, N, 'p', true));
   item(8, -60, (K) => playground(K, 0, -60, false)); item(20, -28, (K) => playground(K, 20, -28, homeRoute)); bld(0, -60, 8, 8); bld(20, -28, 8, 8);
   item(-8, -6, (K) => { volga(K, -8, -6, 0.35); fallenPole(K, -1, -14, -0.6); }); bld(-8, -6, 3, 3); bld(-1, -14, 3.5, 1.5);
@@ -657,7 +702,8 @@ if (DVOR) {
       if (along) { const [x, z] = W(22, 33.5); pavilion(K, x, z, Math.atan2(0, ez), kind, shopQ); K.block = (px, pz) => Math.abs(px - x) < 16 && Math.abs(pz - z) < 11; }
       else { const [x, z] = W(33.5, 22); pavilion(K, x, z, Math.atan2(ex, 0), kind, false); K.block = (px, pz) => Math.abs(px - x) < 7.5 && Math.abs(pz - z) < 10; } }
     else if (type === 'school' || type === 'school2') { const [x, z] = W(22, type === 'school2' ? 31 : 24); if (type === 'school2') school2(K, x, z, Math.atan2(0, ez)); else school(K, x, z, Math.atan2(0, ez), oldQ ? 87 : 3 + ((r() * 80) | 0)); K.block = (px, pz) => { const a = (px - X0) * ex, c = (pz - Z0) * ez; return a > 0 && a < 44 && c > (type === 'school2' ? 1 : 11) && c < 41; }; }
-    else if (type === 'sad') { const [x, z] = W(22, 33); kindergarten(K, x, z, Math.atan2(0, -ez)); const { b: bb } = K; bb.push(X0, 0, Z0 + ez * 15.6, 0); profFence(bb, ex > 0 ? 1 : -44, ex > 0 ? 44 : -1, 0, ex * 30); bb.collide(ex * 22.5, 0, 21.5, 0.1); bb.pop();
+    else if (type === 'sad') { const [x, z] = W(22, 33); kindergarten(K, x, z, Math.atan2(0, -ez)); const { b: bb } = K; bb.push(X0, 0, Z0 + ez * 15.6, 0); profFence(bb, ex > 0 ? 1 : -44, ex > 0 ? 44 : -1, 0, ex * 30);
+      bb.collide(ex * 14.5, 0, 13.5, 0.1); bb.collide(ex * 38, 0, 6, 0.1); bb.pop();
       K.block = (px, pz) => { const a = (px - X0) * ex, c = (pz - Z0) * ez; return a > 0 && a < 44 && c > 15 && c < 41; }; }
     else if (type === 'private') { for (const [a, c] of [[12, 13], [34, 14], [14, 34], [35, 33]]) if (r() < 0.8) { const [x, z] = W(a + r() * 3, c + r() * 3); K.take(x, z, 8); house(b, r, x, z, ((r() * 4) | 0) * Math.PI / 2); if (r() < 0.6) { const [sx, sz] = W(a + 8, c + 7); if (K.free(sx, sz, 3)) { K.take(sx, sz, 3); shed(b, r, sx, sz, r() * 6); } } }
       for (let a = 2; a < 40; a += 2.2) { const [x, z] = W(a, 24); b.box(M.plank, x, 0.75, z, 0.1, 1.5, 0.03, shade(0.45 + r() * 0.3)); } }

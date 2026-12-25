@@ -16,7 +16,7 @@ if (['shkola', 'bolnica', 'magazin'].includes(window.WORLD)) { Q.R = 1; Q.grass 
 if (['metro'].includes(window.WORLD)) { Q.R = 0; Q.grass = 16; Q.fogSteps = MOBILE ? 4 : 6; }
 if (window.WORLD === 'pole') { Q.grass = MOBILE ? 14000 : 46000; }
 if (window.WORLD === 'podezd') { Q.R = 0; Q.grass = 16; Q.fogSteps = MOBILE ? 4 : 6; }
-if (window.WORLD === 'kvartira') { Q.R = 0; Q.grass = 16; Q.fogSteps = 4; }
+if (['kvartira', 'school121', 'sadik'].includes(window.WORLD)) { Q.R = 0; Q.grass = 16; Q.fogSteps = 4; }
 if (window.WORLD === 'dvory' || window.WORLD === 'alt') { Q.grass = MOBILE ? 4000 : 12000; }
 if (window.WORLD === 'dom') { Q.R = 1; Q.grass = MOBILE ? 3000 : 8000; Q.fogSteps = MOBILE ? 4 : 6; }
 if (TEST) { const m = location.hash.match(/R=(\d)/); Q.R = m ? +m[1] : 1; Q.grass = 12000; Q.msaa = 0; Q.pr = 1; }
@@ -53,7 +53,18 @@ const ALT = WORLD === 'alt', DVOR = WORLD === 'dvory' || ALT, ZIMA = WORLD === '
 const SNOW = ZIMA;
 const NIGHT = WORLD === 'lager', BEACH = WORLD === 'plyazh', FIELD = WORLD === 'pole', BUS = WORLD === 'ostanovka';
 const KV = WORLD === 'kvartira', GAR = false;
-const INDOOR = GRID || PODEZD || METRO || KV;                                 // тёмный интерьер: фонарик, лампы, тёмный туман
+const CAMPUS = WORLD === 'school121' || WORLD === 'sadik';
+const trip = new URLSearchParams(location.search);
+const visit = trip.get('visit');
+const campusTrip = CAMPUS || ((visit === 'school121' || visit === 'sadik') && DVOR);
+const heroAge = (() => {
+  let value = trip.get('age');
+  if (!value) { try { value = localStorage.getItem('hero_age'); } catch (e) {} }
+  const age = Number(value);
+  return Number.isInteger(age) && age >= 3 && age <= 17 ? age : null;
+})();
+const eyeHeight = (DVOR || CAMPUS) && heroAge ? Math.min(1.66, 0.84 + heroAge * 0.052) : 1.66;
+const INDOOR = CAMPUS || GRID || PODEZD || METRO || KV;                                 // тёмный интерьер: фонарик, лампы, тёмный туман
 const DARK = INDOOR || NIGHT || SNOW;
 const ROADW = WORLD === 'tropa' || BUS;
 const PATH_ON = ['tropa', 'vorota', 'lager', 'pole', 'elektrichka'].includes(WORLD);
@@ -76,7 +87,7 @@ let SPAWN = null;
 // Far Lands: геометрия мира хранится в 32-битных числах; после 16 777 216 м в них не остаётся места даже для целых метров.
 // Это и есть край мира: дальше чанки не создаются. Режим просто переносит игрока к самому краю.
 const WLIM = 16777216;
-const FAR = (() => { try { return localStorage.getItem('farlands') === '1'; } catch (e) { return false; } })();
+const FAR = !campusTrip && (() => { try { return localStorage.getItem('farlands') === '1'; } catch (e) { return false; } })();
 function inWorld(a0, a1) { return a0 >= -WLIM && a1 <= WLIM; }
 // отражения в лужах (мир «Дворы»): сцена дополнительно рисуется зеркальной камерой в небольшую текстуру
 const REFL = { tex: { value: null }, res: { value: new THREE.Vector2(1, 1) }, on: { value: 0 }, use: DVOR, rt: null, hide: [] };
