@@ -248,7 +248,7 @@ addEventListener('resize', resize); resize();
 let last = performance.now(), clock = 0, bob = 0, lastStep = 0, crowT = 8, gust = 0;
 function placeCamera() {
   const gy = groundH(P.x, P.z), sp = P.speed; const bobA = Math.min(sp / 5, 1);
-  camera.position.set(P.x + Math.cos(P.yaw) * Math.sin(bob * 0.5) * 0.025 * bobA, gy + P.y + 1.66 + Math.abs(Math.sin(bob * 0.5)) * 0.055 * bobA - 0.02 + Math.sin(clock * 0.9) * 0.006, P.z - Math.sin(P.yaw) * Math.sin(bob * 0.5) * 0.025 * bobA);
+  camera.position.set(P.x + Math.cos(P.yaw) * Math.sin(bob * 0.5) * 0.025 * bobA, gy + P.y + eyeHeight + Math.abs(Math.sin(bob * 0.5)) * 0.055 * bobA - 0.02 + Math.sin(clock * 0.9) * 0.006, P.z - Math.sin(P.yaw) * Math.sin(bob * 0.5) * 0.025 * bobA);
   const hh = DVOR ? 1 : 0, t1 = clock;   // «ручная» камера: медленный дрейф, дыхание, лёгкий завал горизонта
   camera.rotation.set(P.pitch + Math.sin(clock * 0.7) * 0.003 + hh * (Math.sin(t1 * 0.31) * 0.004 + Math.sin(t1 * 0.83 + 1.3) * 0.0025 + Math.sin(t1 * 1.9) * 0.0008), P.yaw + Math.sin(clock * 0.45) * 0.002 + hh * (Math.sin(t1 * 0.23 + 2.1) * 0.005 + Math.sin(t1 * 0.67) * 0.002), Math.sin(bob * 0.5) * 0.004 * bobA * (1 + hh * 1.5) + hh * (Math.sin(t1 * 0.19 + 0.7) * 0.004 + Math.sin(t1 * 0.53) * 0.0015), 'YXZ');
   if (hh) camera.position.y += Math.sin(t1 * 1.6) * 0.006 * (1 - bobA) + Math.sin(bob) * 0.012 * bobA;
@@ -319,7 +319,7 @@ function loadStep() {
   if (!PBR.ready) { $('play').textContent = `Загрузка… текстуры и модели ${Math.round((1 - Math.max(0, PBR.pending) / Math.max(1, PBR.total)) * 100)}%`; setTimeout(loadStep, 120); return; }
   if (PBR_ON) { const hd = document.createElement('p'); hd.className = 'shint'; hd.style.cssText = 'position:absolute;right:20px;top:16px;font-size:11px;letter-spacing:.15em;margin:0'; hd.textContent = PBR.env && PROTO.m_ac ? 'HD-РЕСУРСЫ: ЗАГРУЖЕНЫ ✓' : PODEZD && PROTO.m_pbox ? 'HD-РЕСУРСЫ: ЗАГРУЖЕНЫ ✓' : 'HD-РЕСУРСЫ НЕ ЗАГРУЗИЛИСЬ ✗'; hd.style.color = /✓/.test(hd.textContent) ? '#8fe08a' : '#ff7a6a'; $('start').appendChild(hd); }
   if (PBR.env) { scene.environment = PBR.env; scene.background = PBR.bg; scene.backgroundIntensity = 0.75; sky.visible = false; hemi.intensity *= 0.35; }
-  updateChunks(0, 0, true); placeCamera(); $('play').textContent = 'Играть'; $('play').disabled = false; requestAnimationFrame(frame);
+  updateChunks(P.x, P.z, true); placeCamera(); $('play').textContent = 'Играть'; $('play').disabled = false; requestAnimationFrame(frame);
 }
 $('play').disabled = true; setTimeout(loadStep, 30);
 $('play').onclick = () => { started = true; $('start').style.display = 'none'; if (!AC) initAudio(); if (AC && AC.state === 'suspended') AC.resume(); if (!MOBILE) renderer.domElement.requestPointerLock(); };

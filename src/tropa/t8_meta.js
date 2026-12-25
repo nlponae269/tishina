@@ -3,11 +3,11 @@ const WORLD_LIST = ['dvory', 'tishina', 'tropa', 'vorota', 'dom', 'podezd', 'ost
 const WORLD_NAMES = { alt: 'ALTERNATIVE', kvartira: 'Квартира', garages: 'Гаражи', dvory: 'Дворы', tishina: 'Тишина', tropa: 'Тропа', vorota: 'Ворота', dom: 'Дом', podezd: 'Подъезд', ostanovka: 'Остановка', shkola: 'Школа', bolnica: 'Поликлиника', metro: 'Метро', magazin: 'Универсам', plyazh: 'Пляж', lager: 'Пионерлагерь', pole: 'Поле', elektrichka: 'Электричка', stroyka: 'Стройка', zima: 'Аномальная зима' };
 const KEY_WORLDS = WORLD_LIST.filter((w) => w !== 'vorota');
 const INTER = [];
-function goWorld(id, text) {
+function goWorld(id, text, params) {
   if (goWorld.busy) return; goWorld.busy = true; if (document.pointerLockElement) document.exitPointerLock();
   const f = $('fade'); f.style.transition = 'opacity 0.9s'; f.style.background = '#000'; f.style.opacity = 1; f.innerHTML = `<span style="color:#bbb;font-size:18px">${text || WORLD_NAMES[id] || ''}</span>`;
   try { localStorage.setItem('menu_last', id); } catch (e) {}
-  setTimeout(() => { location.href = id + '.html'; }, 1300);
+  setTimeout(() => { location.href = id + '.html' + (params ? '?' + params.toString() : ''); }, 1300);
 }
 goWorld.busy = false;
 function randomWorld() { const a = WORLD_LIST.filter((w) => w !== WORLD); return a[(Math.random() * a.length) | 0]; }

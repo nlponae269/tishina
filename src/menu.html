@@ -19,6 +19,10 @@ button{font:inherit;cursor:pointer}
 #far:active,#go:active,#gfx:active{transform:scale(.93)}
 #gfx{font:600 10px system-ui;letter-spacing:.18em;color:#fff;background:linear-gradient(90deg,#3a7bd5,#9b4dff);border:0;border-radius:20px;padding:8px 13px;cursor:pointer;transition:transform .25s var(--spring)}
 #gfx.auto{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--dim)}
+.age-choice{display:flex;align-items:center;gap:7px;color:#c5d2d7;font-size:12px}
+.age-choice select,#outing{border:1px solid #63727a;background:#192126;color:#f2eee6;font:inherit;padding:6px 9px}
+#outing{min-height:46px;padding:10px 16px;margin-top:8px;font-weight:650}
+#outing:hover{border-color:var(--signal)}
 #top .mus{position:static!important}
 #deck{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,25vw,390px);min-height:0}
 #hero{position:relative;overflow:hidden;isolation:isolate;display:grid;align-items:end;min-height:460px;background:#161c20}
@@ -89,7 +93,7 @@ body.go .scene.on{transform:scale(1.13)}
 }
 </style></head><body>
 <div id="ui">
-  <header id="top"><div class="logo">ТИШИНА</div><div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div><button id="far"></button><button id="gfx" class="pill"></button></header>
+  <header id="top"><div class="logo">ТИШИНА</div><div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div><label class="age-choice">Возраст героя <select id="age"></select></label><button id="far"></button><button id="gfx" class="pill"></button></header>
   <main id="deck">
     <section id="hero" aria-labelledby="hname">
       <div id="bgA" class="scene" aria-hidden="true"></div>
@@ -101,6 +105,7 @@ body.go .scene.on{transform:scale(1.13)}
         <p id="hdesc"></p>
         <div id="hstat"></div>
         <button id="go" type="button">Войти в мир <b aria-hidden="true">→</b></button>
+        <button id="outing" type="button" hidden></button>
       </div>
     </section>
     <aside id="worlds">
@@ -193,6 +198,19 @@ let sel = Math.max(0, WORLDS.findIndex((w) => w.id === ls('menu_last')));
 let activeScene = $('bgB');
 let titleMotion;
 showMoreWorlds(!MAIN.includes(WORLDS[sel].id));
+const age = $('age'), outing = $('outing');
+for (let n = 3; n <= 17; n++) age.add(new Option(n + (n < 5 ? ' года' : ' лет'), n));
+age.value = ls('hero_age') || '10';
+if (!age.value) age.value = '10';
+function updateOuting() {
+  outing.textContent = +age.value < 7 ? 'К воротам детсада' : 'К воротам школы № 121';
+}
+age.onchange = () => {
+  try { localStorage.setItem('hero_age', age.value); } catch (e) {}
+  updateOuting();
+};
+updateOuting();
+outing.onclick = () => enter(sel, +age.value < 7 ? 'sadik' : 'school121');
 function select(i, scroll) {
   sel = (i + N) % N; const w = WORLDS[sel], [a1, a2] = pal(w.id);
   TILES.forEach((tile, index) => {
@@ -206,6 +224,7 @@ function select(i, scroll) {
   activeScene.classList.remove('on');
   nextScene.classList.add('on');
   activeScene = nextScene;
+  outing.hidden = w.id !== 'dvory';
   $('htag').textContent = w.tag || '';
   $('hname').textContent = w.name;
   $('hdesc').textContent = w.desc;
@@ -223,17 +242,23 @@ function select(i, scroll) {
     block: 'nearest',
   });
 }
-function enter(i) {
+function enter(i, visit) {
   const w = WORLDS[i];
   if (document.body.classList.contains('go')) return;
   try { localStorage.setItem('menu_last', w.id); } catch (e) {}
-  $('big').textContent = w.name;
+  const url = new URL(w.url, location.href);
+  if (w.id === 'dvory') {
+    url.searchParams.set('age', age.value);
+    if (visit) url.searchParams.set('visit', visit);
+  }
+  try { localStorage.setItem('hero_age', age.value); } catch (e) {}
+  $('big').textContent = visit ? outing.textContent : w.name;
   document.body.classList.add('go');
-  setTimeout(() => { location.href = w.url; }, reducedMotion.matches ? 0 : 870);
+  setTimeout(() => { location.href = url.href; }, reducedMotion.matches ? 0 : 870);
 }
 $('go').onclick = () => enter(sel);
 addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.target === age || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const focusedTile = TILES.indexOf(e.target);
   const onButton = e.target instanceof Element && e.target.closest('button');
   if (onButton && focusedTile < 0) return;
