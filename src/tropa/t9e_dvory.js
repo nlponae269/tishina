@@ -832,14 +832,138 @@ if (DVOR) {
   const DC = []; for (let i = 0; i < (MOBILE ? 3 : 4); i++) { let c; if (i === 0) { c = makePaz(); c.g.visible = true; c.len = 7.6; c.wheels = []; } else { c = makeCar(); scene.add(c.g); } DC.push(Object.assign(c, { s: 0, lane: 0, ax: 0, dir: 1, v: 10, passed: false, honk: 0 })); }
   function carSpawn(c, first) { c.ax = Math.random() < 0.5 ? 0 : 1; c.dir = Math.random() < 0.5 ? 1 : -1; c.v = 8 + Math.random() * 6; c.passed = false;
     const k = Math.round(((c.ax ? P.x : P.z) - 48) / 96) + ((Math.random() * 3) | 0) - 1, line = 48 + k * 96, along = c.ax ? P.z : P.x;
-    c.av = c.ax && Math.random() < 0.55 && Math.abs(P.x - DV_AVE) < 260; c.lane = c.av ? DV_AVE - c.dir * (Math.random() < 0.5 ? 2.5 : 7.5) : c.ax ? line - c.dir * 1.9 : line + c.dir * 1.9; c.s = first ? along + (Math.random() - 0.5) * 300 : along - c.dir * (140 + Math.random() * 120); }
+    c.exit = undefined; c.av = c.ax && Math.random() < 0.55 && Math.abs(P.x - DV_AVE) < 260; c.lane = c.av ? DV_AVE - c.dir * (Math.random() < 0.5 ? 2.5 : 7.5) : c.ax ? line - c.dir * 1.9 : line + c.dir * 1.9; c.s = first ? along + (Math.random() - 0.5) * 300 : along - c.dir * (140 + Math.random() * 120); }
   DC.forEach((c) => carSpawn(c, true));
+  // Остановить можно только легковую машину в обычном дворе.
+  const hitch = !ALT && !FAR && !FINAL && window.rideStops ? makeHitch() : null;
+  if (hitch) window.ridePaused = () => hitch.paused;
+  function makeHitch() {
+    let car, route, remaining, cruise, waiting, departing = false;
+    const call = document.createElement('button'), menu = document.createElement('dialog');
+    const style = document.createElement('style');
+    style.textContent = `
+      #hail,#rideMenu{color:#f4efdf;background:#151b1cf7;border:1px solid #838477;border-radius:8px;font:16px system-ui}
+      #hail{position:fixed;z-index:4;bottom:22%;left:50%;transform:translateX(-50%);padding:12px 18px;white-space:nowrap;cursor:pointer}
+      #rideMenu{width:min(620px,86vw);max-height:80dvh;padding:20px;overflow:auto;touch-action:pan-y}
+      #rideMenu::backdrop{background:#080b0c99}
+      #rideMenu h2{margin:0;font:24px Georgia,serif}
+      #rideMenu p{color:#cbc5b6;font-size:14px}
+      #rideMenu section{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:5px}
+      #rideMenu button{border:1px solid #555950;border-radius:4px;padding:11px;background:#282e2d;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:pan-y}
+      #rideMenu button:hover,#rideMenu button:focus-visible{background:#dac69a;color:#161912}
+      #rideMenu #stay{float:right;margin-left:10px;font-size:14px}`;
+    call.id = 'hail'; call.hidden = true; menu.id = 'rideMenu';
+    menu.innerHTML = '<button id="stay">Остаться</button><h2>Куда подбросить?</h2><p>Около пяти минут. Можно смотреть в окно.</p><section></section>';
+    document.body.append(style, call, menu);
+    for (const [id,label] of Object.entries(window.rideStops)) {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.onclick = () => {
+        if (departing || !menu.open) return;
+        departing = true; goWorld.busy = true; menu.close();
+        const fade = $('fade'); fade.style.cssText += ';background:#000;transition:opacity 1s;opacity:1;z-index:100';
+        if (AC && master) master.gain.setTargetAtTime(0, AC.currentTime, 0.28);
+        new Audio('res/snd/drv/car-door-close.mp3').play().catch(()=>{});
+        setTimeout(() => { window.top.location.href = new URL('ride.html?to='+id,location.href).href; }, 1100);
+      };
+      menu.querySelector('section').append(b);
+    }
+    function release() {
+      if (car) { car.v = cruise; car.passed = true; car.leaving = true; }
+      car = null;
+      if (menu.open) menu.close();
+    }
+    $('stay').onclick = release;
+    menu.oncancel = e => { e.preventDefault(); release(); };
+    for (const el of [call,menu]) for (const type of ['touchstart','touchmove','touchend']) el.addEventListener(type,e=>e.stopPropagation());
+    addEventListener('keydown', e => {
+      if (menu.open) {
+        e.stopImmediatePropagation();
+        if (e.code === 'Escape') { e.preventDefault(); release(); }
+      } else if (e.code === 'KeyT' && !call.hidden && !e.repeat) call.click();
+    }, true);
+    function roadside() {
+      const avenue = Math.abs(P.x - DV_AVE) <= 12.6;
+      // Район дома 13: тут вместо сетки улиц заданы прямоугольники проездов.
+      if (!avenue && dvSup(P.x,P.z)) {
+        for (const [x0,x1,z0,z1] of DV_DRV) {
+          const ax = z1-z0 > x1-x0;
+          const along = ax ? P.z : P.x, cross = ax ? P.x : P.z;
+          const low = ax ? z0 : x0, high = ax ? z1 : x1;
+          const lane = ax ? (x0+x1)/2 : (z0+z1)/2;
+          if (Math.abs(cross-lane)>4.4 || along<low+3 || along>high-3) continue;
+          const dir = along-low > high-along ? 1 : -1;
+          const from = Math.min(26, (dir>0 ? along-low : high-along)-2.5);
+          if (from>=10) return {ax,dir,lane,along,avenue:false,from,exit:dir>0?high-2:low+2};
+        }
+        return null;
+      }
+      const gx = 48+96*Math.round((P.x-48)/96), gz = 48+96*Math.round((P.z-48)/96);
+      const ax = avenue || Math.abs(P.x-gx) < Math.abs(P.z-gz);
+      const center = avenue ? DV_AVE : ax ? gx : gz;
+      const offset = (ax ? P.x : P.z) - center;
+      if (Math.abs(offset) > (avenue ? 12.6 : 6.6) || (!avenue && dvSup(P.x,P.z))) return null;
+      const sign = offset >= 0 ? 1 : -1;
+      const dir = ax ? -sign : sign, along = ax ? P.z : P.x;
+      const lane = center + sign * (avenue ? 8.3 : 2.45);
+      if (!avenue) for (let i=0;i<=30;i+=2) {
+        const s = along-dir*i;
+        if (ax ? dvSup(lane,s) : dvSup(s,lane)) return null;
+      }
+      return {ax,dir,lane,along,avenue};
+    }
+    call.onclick = () => {
+      if (!route || departing || menu.open) return;
+      if (car) {
+        if (remaining > 0) return;
+        if (document.pointerLockElement) document.exitPointerLock();
+        for (const k in keys) keys[k] = false;
+        menu.showModal(); return;
+      }
+      const {ax,dir,lane,along,avenue,from,exit} = route;
+      // Сначала берём встреченную на этой полосе машину, иначе пускаем дальнюю из потока.
+      const sedans = DC.slice(1);
+      const ahead = c => (along-c.s)*dir;
+      car = !from && sedans.find(c=>!!c.ax===ax && c.dir===dir && Math.abs(c.lane-lane)<1 && ahead(c)>9 && ahead(c)<55);
+      if (!car) {
+        car = sedans.sort((a,b)=>Math.hypot(b.g.position.x-P.x,b.g.position.z-P.z)-Math.hypot(a.g.position.x-P.x,a.g.position.z-P.z))[0];
+        Object.assign(car,{ax,dir,lane,av:avenue,exit,s:along-dir*(from||30),v:from?6:10});
+      }
+      cruise = car.v; remaining = ahead(car); waiting = 0;
+      car.passed = true; call.hidden = true;
+    };
+    return {
+      get paused(){return menu.open || departing;},
+      update(dt) {
+        route = started && !dead && !goWorld.busy && !jumping && $('note')?.style.display !== 'flex' ? roadside() : null;
+        if (car && !departing) {
+          const s = car.ax ? P.z : P.x, cross = car.ax ? P.x : P.z;
+          if (!route || Math.abs(cross-car.lane)>9 || Math.abs(s-car.s-car.dir*remaining)>5 || (!remaining && (waiting+=dt)>30)) release();
+        }
+        call.hidden = !route || !!(car && remaining>0) || departing;
+        const label = car ? 'T · Попросить подвезти' : 'T · Остановить машину';
+        if (call.textContent !== label) call.textContent = label;
+      },
+      drive(c,dt) {
+        if (c !== car) return false;
+        const step = Math.min(remaining,dt*Math.min(cruise,Math.sqrt(9*remaining)));
+        c.s += c.dir*step; remaining -= step;
+        c.v = remaining && dt ? step/dt : 0;
+        return true;
+      }
+    };
+  }
   function carsUpdate(dt) {
-    for (const c of DC) { c.s += c.dir * c.v * dt; const along = c.ax ? P.z : P.x, side = c.ax ? P.x : P.z; if (c.dir * (c.s - along) > 170 || Math.abs(side - c.lane) > 280) carSpawn(c, false);
+    hitch?.update(dt);
+    for (const c of DC) {
+      const pickup = hitch?.drive(c,dt);
+      if (!pickup) c.s += c.dir * c.v * dt;
+      const along = c.ax ? P.z : P.x, side = c.ax ? P.x : P.z; if ((c.exit != null && !pickup && (c.s-c.exit)*c.dir >= 0) || c.dir * (c.s - along) > 170 || Math.abs(side - c.lane) > 280) carSpawn(c, false);
       if (c.ax) { c.g.position.set(c.lane, 0, c.s); c.g.rotation.y = -c.dir * Math.PI / 2; } else { c.g.position.set(c.s, 0, c.lane); c.g.rotation.y = c.dir > 0 ? 0 : Math.PI; }
       for (const w of c.wheels) w.rotation.z -= c.v * dt / 0.32;
-      c.g.visible = c.av || !dvSup(c.g.position.x, c.g.position.z); if (!c.g.visible) continue;
-      if (!started || dead) continue; const da = (along - c.s) * c.dir, dl = Math.abs(side - c.lane), d = Math.hypot(da, dl);
+      c.g.visible = c.exit != null || c.av || !dvSup(c.g.position.x, c.g.position.z); if (!c.g.visible) continue;
+      if (c.leaving && Math.abs(along-c.s)>6) c.leaving = false;
+      if (!started || dead || pickup || c.leaving) continue; const da = (along - c.s) * c.dir, dl = Math.abs(side - c.lane), d = Math.hypot(da, dl);
       if (da > -c.len / 2 - 0.3 && da < c.len / 2 + 0.5 && dl < 1.3 && P.y < 1.2) { die(); continue; }
       if (da > 4 && da < 30 && dl < 2.5 && c.honk <= 0) { horn(); c.honk = 6; } c.honk -= dt;
       if (d < 16 && !c.passed) { c.passed = true; const v = 0.6 * (1 - d / 16); burst(1.8, 'lowpass', 340, 0.6, v); burst(1.1, 'highpass', 3200, 0.5, v * 0.5); } if (d > 34) c.passed = false; } }

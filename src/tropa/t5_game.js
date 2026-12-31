@@ -271,6 +271,7 @@ function autoQuality(dt) {
 }
 function frame(now) {
   if (!TEST) requestAnimationFrame(frame);
+  if (window.ridePaused?.()) { last = now; return; }
   const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt; SHARED.uTime.value = clock;
   gust = clamp(0.5 + 0.5 * Math.sin(clock * 0.21) * Math.sin(clock * 0.53 + 1) + 0.25 * Math.sin(clock * 1.7), 0, 1);
   if (started && !dead && !(jumping || goWorld.busy)) {
