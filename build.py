@@ -21,10 +21,13 @@ print('tishina.html', len(html) // 1024, 'KB')
 GAME = '<script>\n(function(){\n"use strict";\n' + '\n'.join((root / f).read_text(encoding='utf-8') for f in ['src/drone.js', 'src/00_textures.js'] + sorted(str(p.relative_to(root)) for p in (root / 'src/tropa').glob('t*.js'))) + '\n})();\n</script>'
 sys.path.insert(0, str(root / 'src')); from worlds import WORLDS
 tpl = (root / 'src/world.html').read_text(encoding='utf-8')
+(root / 'ride.html').write_text((root / 'src/ride.html').read_text(encoding='utf-8').replace('<!--THREE-->', '<script>'+three+'</script>'), encoding='utf-8')
 for wid, w in WORLDS.items():
     page = (tpl.replace('%TITLE%', w['h1'].capitalize()).replace('%H1%', w['h1']).replace('%BG%', w['bg']).replace('%HUD%', w['hud']).replace('%TEXT%', w['text'])
             .replace('%WORLD%', wid).replace('%LIGHT%', '' if w.get('light') else 'display:none').replace('%KEYS%', ', F — фонарик' if w.get('light') else ''))
     page = page.replace('<!--THREE-->', MUSIC + '<script>' + three + '</script>').replace('<!--GAME-->', GAME)
+    if wid == 'dvory':
+        page = page.replace('</head>', '<script src="res/routes.js"></script></head>')
     if wid == 'kvartira':
         import base64 as _b, json as _j
         page = page.replace('/*KVIMG*/{}', _j.dumps({'o%d' % i: 'data:image/jpeg;base64,' + _b.b64encode((root / ('src/kv/okno%d.jpg' % i)).read_bytes()).decode() for i in (1, 2)}))
