@@ -24,7 +24,7 @@ if (DVOR) {
 
   // ---------- 1. БАБУШКИ на лавочках у подъездов ----------
   const COATS = [0x3a2a26, 0x2a3040, 0x4a3a2a, 0x3a3a3a, 0x5a2a2a], SCARF = [0x8a2a3a, 0x3a5a8a, 0xb8a060, 0x6a3a6a, 0xd8d0c0, 0x2a5a3a];
-  const GRANNIES = [];
+  const GRANNIES = dvTalk ? dvTalk.seated : [];
   function granny(group, bx, bz, ry, sx, seed) { const r = rng(seed), g = new THREE.Group(), coat = LM(COATS[(r() * 5) | 0]), scarf = LM(SCARF[(r() * 6) | 0]);
     const body = cap(0.22, 0.42, coat); body.position.set(0, 0.78, 0); body.scale.set(1.1, 1, 0.95);
     const lap = box(0.42, 0.14, 0.42, coat); lap.position.set(0, 0.52, 0.16);
@@ -131,12 +131,12 @@ if (DVOR) {
 
   const camDir = new V3();
   const prevUpd = WORLD_UPDATE;
-  WORLD_UPDATE = (dt) => { prevUpd(dt); if (!started) return; camera.getWorldDirection(camDir);
+  WORLD_UPDATE = (dt) => { prevUpd(dt); dvTalk?.update(); if (!started) return; camera.getWorldDirection(camDir);
     const wx = 0.8 + gust * 1.8, wz = 0.35;   // ветер с запада
     // 1. бабушки поворачивают голову к тебе и бубнят
     for (let i = GRANNIES.length - 1; i >= 0; i--) { const b = GRANNIES[i]; if (!b.g.parent || !b.g.parent.parent) { GRANNIES.splice(i, 1); continue; } const d = Math.hypot(b.x - P.x, b.z - P.z); if (d > 30) continue;
       const want = d < 12 ? Math.atan2(P.x - b.x, P.z - b.z) - b.ry : Math.sin(clock * 0.3 + i) * 0.4; const cur = b.head.rotation.y; let df = ((want - cur + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; df = Math.max(-1.1, Math.min(1.1, cur + df * dt * 2)) - cur; b.head.rotation.y += df;
-      b.t -= dt; if (b.t < 0) { b.t = 4 + Math.random() * 8; if (d < 14) grannyTalk(b.x, b.z); } }
+      b.t -= dt; if (b.t < 0) { b.t = 4 + Math.random() * 8; if (d < 14 && !dvTalk?.speaking(b.g)) grannyTalk(b.x, b.z); } }
     // 2. собаки
     if (DOGS.length) { dogT -= dt; if (dogT < 0 || Math.hypot(dogCx - P.x, dogCz - P.z) > 90) { dogT = 40 + Math.random() * 30; for (let k = 0; k < 8; k++) { const a = Math.random() * 6.28, r2 = 25 + Math.random() * 30, x = P.x + Math.sin(a) * r2, z = P.z + Math.cos(a) * r2; if (freeAt(x, z)) { dogCx = x; dogCz = z; DOGS.forEach((d, i) => { d.x = x + i; d.z = z + (i % 2); d.on = true; d.g.visible = true; }); break; } } }
       for (const d of DOGS) { if (!d.on) { d.g.visible = false; continue; } const dp = Math.hypot(d.x - P.x, d.z - P.z); d.t -= dt; d.barkT -= dt;

@@ -25,6 +25,99 @@ function dvAmbient() { if (!AC) return; const t = Math.random(), pan = Math.rand
   else if (t < 0.85) creak();
   else { for (let k = 0; k < 5; k++) setTimeout(() => blip([1500 + Math.random() * 900], 0.07, 'sine', 0.015), k * (180 + Math.random() * 300)); } }
 
+// Разговоры не читают и не меняют прогресс квестов.
+let dvTalk = null;
+function makeDvTalk() {
+  const lines = {
+    'Бабушка': [
+      ['Который час?', 'Без десяти три. А ты ведь уже спрашивал, милый.'],
+      ['Что вы тут делаете?', 'Жду, когда бельё высохнет. Вон, видишь, простыня? Только повешу — опять дождь.'],
+      ['Здесь всегда так тихо?', 'Да ты посиди минутку. Слышишь, ложечка о стакан звякает? Это на третьем этаже.']
+    ],
+    'Прохожий': [
+      ['Который час?', 'На моих без десяти три. Странно, у остановки столько же было.'],
+      ['Куда вы идёте?', 'Да за хлебом вышел. Уже второй раз мимо этой машины прохожу.'],
+      ['Дождь ещё будет?', 'Вроде проясняется. Ты подальше от луж иди, тут машины не притормаживают.']
+    ]
+  };
+  const panel = document.createElement('section');
+  panel.style.cssText = 'position:fixed;z-index:4;bottom:9%;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;max-height:70vh;overflow:auto;background:#181b1aed;color:#eee8d8;border:1px solid #ffffff45;border-radius:6px;padding:8px;font:15px/1.4 system-ui;box-sizing:border-box';
+  panel.hidden = true;
+  panel.addEventListener('touchstart', e => e.stopPropagation());
+  document.body.appendChild(panel);
+  const api = { walkers: [], seated: [], update, speaking: g => open && target === g };
+  // Один канал для реплик. Текст остаётся доступен и без звука.
+  let voice = null;
+  function silence() {
+    if (voice) voice.pause();
+    voice = null;
+  }
+  function speak(index) {
+    silence();
+    const id = role === 'Бабушка' ? 'granny' : 'walker';
+    voice = new Audio('res/snd/dvory/' + id + index + '.wav');
+    voice.volume = 0.8;
+    voice.play().catch(() => {});
+  }
+  addEventListener('pagehide', silence);
+  let target = null, role, open = false, reply = '', actions = {};
+  function button(key, label, action) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = key + '  ·  ' + label;
+    b.style.cssText = 'display:block;width:100%;text-align:left;background:#ffffff0d;color:inherit;font:inherit;border:0;padding:10px 12px;margin:2px 0;cursor:pointer;touch-action:manipulation';
+    b.onclick = action;
+    actions[key === 'Q' ? 'KeyQ' : 'Digit' + key] = action;
+    panel.appendChild(b);
+  }
+  function draw() {
+    panel.replaceChildren();
+    actions = {};
+    panel.hidden = !target;
+    if (!target) return;
+    if (!open) {
+      button('Q', 'Заговорить · ' + role, () => { open = true; draw(); speak(0); });
+      return;
+    }
+    const text = document.createElement('div');
+    text.style.cssText = 'max-width:360px;padding:6px 12px 10px';
+    text.setAttribute('aria-live', 'polite');
+    text.textContent = role + ' — ' + (reply || (role === 'Бабушка' ? 'Чего тебе, милый?' : 'Да, слушаю.'));
+    panel.appendChild(text);
+    lines[role].forEach(([question, answer], i) => button(String(i+1), question, () => {
+      reply = answer;
+      speak(i + 1);
+      text.textContent = role + ' — ' + answer;
+    }));
+    button('Q', 'Попрощаться', () => { open = false; reply = ''; silence(); draw(); });
+  }
+  addEventListener('keydown', e => {
+    if (open && e.code === 'Escape') {
+      e.stopImmediatePropagation();
+      actions.KeyQ();
+      return;
+    }
+    if (!e.repeat && !e.altKey && !e.metaKey && !e.ctrlKey && actions[e.code]) actions[e.code]();
+  }, true);
+  function update() {
+    let next = null, name, best = 2.6;
+    function consider(g, who) {
+      if (!g.visible || !g.parent || (open && g !== target)) return;
+      const dx = g.position.x - P.x, dz = g.position.z - P.z;
+      const d = Math.hypot(dx, dz);
+      if (d >= best || (!open && -dx*Math.sin(P.yaw)-dz*Math.cos(P.yaw) < d*0.55)) return;
+      next = g; name = who; best = d;
+    }
+    if (started && !dead && !jumping && !goWorld.busy && $('note')?.style.display !== 'flex') {
+      for (const p of api.walkers) consider(p.g, 'Прохожий');
+      for (const b of api.seated) if (b.g.parent?.parent) consider(b.g, 'Бабушка');
+    }
+    if (target === next) return;
+    target = next; role = name; open = false; reply = ''; silence(); draw();
+  }
+  return api;
+}
+
 if (DVOR) {
   if (ALT) DV_LORE.splice(0, DV_LORE.length,
     'Это не твой двор. Он просто так выглядит.<br><i>Посчитай окна. Их на одно больше, чем вчера.</i>',
@@ -43,6 +136,7 @@ if (DVOR) {
   if (homeRoute) DV_LORE[9] = 'Один ключ — здесь, во дворе дома № 13.<br>Иди по бетонной дорожке от доски объявлений мимо навеса к домику с пёстрой крышей.';
   KEY_POS.dvory = homeRoute ? [21.5, 0, -25.5] : [-187.5, 0, 100.5]; window.__game && (window.__game.home = { x: 36, z: 26, n: 'К дому 13' });
   const FINAL = dvLS('dream_final') === '1';
+  if (WORLD === 'dvory' && !ALT && !FAR && !FINAL) dvTalk = makeDvTalk();
   SPAWN = { x: 8, z: 2, yaw: 0 };                       // спавн — во дворе дома № 13, лицом на север
   if (campusTrip) {
     SPAWN = visit === 'sadik' ? {x: -80, z: 34, yaw: Math.PI} : {x: 1008, z: -42, yaw: 0};
@@ -840,7 +934,7 @@ if (DVOR) {
     const LV = []; const lc = new THREE.Color(); for (let i = 0; i < NL; i++) { lc.set(['#b8892a', '#9a6a22', '#c9a040', '#7a5a2a', '#a8823a'][i % 5]).convertSRGBToLinear(); LI.setColorAt(i, lc); LV.push({ x: 0, y: -1, z: 0, ph: Math.random() * 6, sp: 0.5 + Math.random() }); }
     const lmx = new THREE.Matrix4(), lq = new THREE.Quaternion(), le = new THREE.Euler(), lv = new V3(), l1 = new V3(1, 1, 1);
     // прохожие: обычные люди в куртках, идут по тротуарам вдалеке
-    const people = []; const COATS = [0x2a2d33, 0x3a3020, 0x1f2a3a, 0x4a4a48, 0x5a2a2a, 0x22261e];
+    const people = dvTalk ? dvTalk.walkers : []; const COATS = [0x2a2d33, 0x3a3020, 0x1f2a3a, 0x4a4a48, 0x5a2a2a, 0x22261e];
     for (let i = 0; i < 4; i++) { const g = new THREE.Group(), coat = std({ color: COATS[i % COATS.length], roughness: 0.9 }), pants = std({ color: 0x1a1b1e, roughness: 0.9 }), skin = std({ color: 0xb89a84, roughness: 0.8 }), hat = std({ color: i % 2 ? 0x1a1a1a : 0x3a3a40, roughness: 0.9 });
       const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.62, 4, 10), coat); body.position.y = 1.15; body.scale.z = 0.75; const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 9), skin); head.position.y = 1.66; const cap = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 6, 0, 6.3, 0, 1.6), hat); cap.position.y = 1.68;
       const legs = [], arms = []; for (const sx of [-0.09, 0.09]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.82, 8).translate(0, -0.41, 0), pants); l.position.set(sx, 0.84, 0); g.add(l); legs.push(l); const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.5, 3, 6).translate(0, -0.3, 0), coat); a.position.set(sx * 2.6, 1.42, 0); g.add(a); arms.push(a); }
@@ -863,7 +957,14 @@ if (DVOR) {
         le.set(L.ph, L.ph * 0.7, L.ph * 1.3); lq.setFromEuler(le); lmx.compose(lv.set(L.x, L.y, L.z), lq, l1); LI.setMatrixAt(i, lmx); }
       LI.instanceMatrix.needsUpdate = true;
       // прохожие
-      for (const p of people) { p.t -= dt; const g = p.g;
+      for (const p of people) {
+        const g = p.g;
+        if (dvTalk?.speaking(g)) {
+          g.rotation.y = Math.atan2(P.x - g.position.x, P.z - g.position.z);
+          for (const limb of [...p.legs, ...p.arms]) limb.rotation.x = 0;
+          continue;
+        }
+        p.t -= dt;
         if (g.visible) { g.position.x += Math.sin(p.a) * p.v * dt; g.position.z += Math.cos(p.a) * p.v * dt; g.rotation.y = p.a; p.ph += dt * p.v * 5.2; const sw = Math.sin(p.ph) * 0.45;
           p.legs[0].rotation.x = sw; p.legs[1].rotation.x = -sw; p.arms[0].rotation.x = -sw * 0.6; p.arms[1].rotation.x = sw * 0.6; g.position.y = Math.abs(Math.cos(p.ph)) * 0.03;
           const d = Math.hypot(g.position.x - P.x, g.position.z - P.z); if (d > 95 || p.t < 0 || dvRoadD(g.position.x, g.position.z) < 4.3) { g.visible = false; p.t = 4 + Math.random() * 15; } continue; }
