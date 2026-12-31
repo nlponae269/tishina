@@ -222,7 +222,15 @@ const lamp=box(cabin,light,-.29,-.34,-.394,.04,.009,.01);
 const flakeGeo=new T.BufferGeometry(), dots=new Float32Array(1700*3);
 for(let i=0;i<dots.length;i++)dots[i]=random()*38-19;
 flakeGeo.setAttribute('position',new T.BufferAttribute(dots,3));
-const flakes=new T.Points(flakeGeo,new T.PointsMaterial({color:0xffffff,size:.065,transparent:true}));
+const crystal=document.createElement('canvas');
+crystal.width=crystal.height=32;
+const ctx=crystal.getContext('2d');
+const gradient=ctx.createRadialGradient(16,16,0,16,16,16);
+gradient.addColorStop(0,'#fff');gradient.addColorStop(.52,'#ffffffaa');gradient.addColorStop(1,'#ffffff00');
+ctx.fillStyle=gradient;ctx.fillRect(0,0,32,32);
+const flakes=new T.Points(flakeGeo,new T.PointsMaterial({
+  map:new T.CanvasTexture(crystal),size:.078,transparent:true,depthWrite:false
+}));
 scene.add(flakes);
 const dawn=new T.Color(0xa5afb4), sunset=new T.Color(0xe5ae85);
 const endColor=new T.Color(snow?0xd4dde3:strange?0x672b27:night?0x18202d:water?0x9cadbe:0x939e98);
@@ -334,6 +342,7 @@ function frame(now){
     for(let i=0;i<dots.length;i+=3){
       dots[i+1]=((dots[i+1]+19-dt*1.6)%38+38)%38-19;
       dots[i+2]=(dots[i+2]+19+dt*speed*16)%38-19;
+      if(Math.abs(dots[i]-2.42)<1.55 && Math.abs(dots[i+2])<2.1 && dots[i+1]<2.5) dots[i+2]=-19;
     }
     flakeGeo.attributes.position.needsUpdate=true;
   }
