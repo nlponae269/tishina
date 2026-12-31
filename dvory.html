@@ -601,9 +601,12 @@ if (PBR_ON) {
     TX.asph = pbrT('tex/ai/dv_asph.jpg', true); TX.walk = pbrT('tex/ai/dv_walk.jpg', true);
     M.conc.map = pbrT('tex/ai/dv_conc.jpg', true, 1 / 2.5); M.conc.needsUpdate = true;
     // v2 (Higgsfield, ноябрь 2026): фото-сканы двора — земля, асфальт, тротуар, трава, бетон, кирпич, доски, шифер, краска, металл
-    TX.yard = pbrT('tex/ai/dv2_yard.jpg', true); TX.yard2 = pbrT('tex/ai/dv2_yard2.jpg', true);
     // Материалы обычных «Дворов» после дождя.
     const wetCourtyard = WORLD === 'dvory' && !FAR;
+    TX.yard = pbrT('tex/ai/dv2_yard.jpg', true);
+    TX.yard2 = pbrT(wetCourtyard ? 'tex/ai/dv_birch_soil.jpg' : 'tex/ai/dv2_yard2.jpg', true);
+    // Берёзовый опад (Higgsfield). Зеркальное повторение стыкует края снимка.
+    if (wetCourtyard) TX.yard2.wrapS = TX.yard2.wrapT = THREE.MirroredRepeatWrapping;
     TX.asph = pbrT(wetCourtyard ? 'tex/ai/dv_wet_asphalt.webp' : 'tex/ai/dv2_asph.jpg', true);
     TX.walk = pbrT(wetCourtyard ? 'tex/ai/dv_wet_concrete.webp' : 'tex/ai/dv2_walk.jpg', true);
     TX.sand = pbrT('tex/ai/dv2_dirt.jpg', true); TX.grass = pbrT('tex/ai/dv2_grass.jpg', true);
@@ -1164,7 +1167,17 @@ groundMat.onBeforeCompile = (sh) => {
         // двор как на фото: светлая сухая грязь, тёмные сырые пятна, вытоптанные полосы, трава клочками
         float gpn = texture2D(tNoise, wp*0.031 + 0.13).g*0.7 + texture2D(tNoise, wp*0.11 + 0.71).b*0.3;
         float bare = 1.0 - smoothstep(0.52, 0.68, gpn);
-        vec3 m1 = texture2D(tYard, wp/3.0).rgb, m2 = texture2D(tYard2, wp/4.3 + 0.41).rgb, mt = mix(m1, m2, smoothstep(0.35, 0.65, texture2D(tNoise, wp*0.05 + 0.2).r));
+        vec2 soilUV = wp/4.3 + 0.41;
+        float soilMix = texture2D(tNoise, wp*0.05 + 0.2).r;
+        ${WORLD === 'dvory' && !FAR ? `
+        // Вытоптанная обочина и островки опада. Мировые координаты непрерывны между чанками.
+        float verge = 1.0 - smoothstep(6.4, 7.6, rd + (nC.r - 0.5)*0.85);
+        bare = mix(bare, 1.0, verge*0.85);
+        soilUV = mat2(0.8, 0.6, -0.6, 0.8)*wp/2.7 + 0.32*nB.gb;
+        soilMix = 0.68*soilMix + 0.32*nC.g + 0.15*verge;
+        ` : ''}
+        vec3 m1 = texture2D(tYard, wp/3.0).rgb, m2 = texture2D(tYard2, soilUV).rgb;
+        vec3 mt = mix(m1, m2, smoothstep(0.35, 0.65, soilMix));
         vec3 mud = mix(vec3(dot(mt, vec3(0.33))), mt, 1.05) * vec3(1.05,1.0,0.9) * 0.64 * (0.86 + 0.24*nC.r);                                                       // фото-текстура земли двора
         float damp = smoothstep(0.42, 0.74, texture2D(tNoise, wp*0.045 + 0.77).g*0.65 + texture2D(tNoise, wp*0.16).r*0.35);
         float strk = smoothstep(0.58, 0.82, texture2D(tNoise, vec2(wp.x*0.33 + wp.y*0.05, wp.y*0.045) + 0.2).r);
@@ -1182,6 +1195,10 @@ groundMat.onBeforeCompile = (sh) => {
         float yardM = (1.0-road)*(1.0-walk)*(1.0-curb)*bare;
         float pud = smoothstep(0.6, 0.618, pn + damp*0.03) * (road + walk*0.85) + smoothstep(0.628, 0.645, pn + damp*0.03) * yardM * 0.92; pud *= 1.0 - rl;
         float halo = smoothstep(0.56, 0.625, pn + damp*0.03) * (1.0 - pud) * (yardM + walk*0.5);
+        ${WORLD === 'dvory' && !FAR ? `
+        // Мелкие неровности по краю воды и влажный след на открытой почве.
+        halo = clamp(halo*(0.78 + 0.44*nC.b) + yardM*damp*(1.0-pud)*0.18, 0.0, 1.0);
+        ` : ''}
         col *= 1.0 - halo*0.42;
         float wetAll = road*0.75 + walk*0.6 + gut*0.25;
         vec3 vd = normalize(cameraPosition - vW); float fr = pow(1.0 - max(vd.y, 0.0), 4.0);

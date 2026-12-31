@@ -62,9 +62,12 @@ if (PBR_ON) {
     TX.asph = pbrT('tex/ai/dv_asph.jpg', true); TX.walk = pbrT('tex/ai/dv_walk.jpg', true);
     M.conc.map = pbrT('tex/ai/dv_conc.jpg', true, 1 / 2.5); M.conc.needsUpdate = true;
     // v2 (Higgsfield, ноябрь 2026): фото-сканы двора — земля, асфальт, тротуар, трава, бетон, кирпич, доски, шифер, краска, металл
-    TX.yard = pbrT('tex/ai/dv2_yard.jpg', true); TX.yard2 = pbrT('tex/ai/dv2_yard2.jpg', true);
     // Материалы обычных «Дворов» после дождя.
     const wetCourtyard = WORLD === 'dvory' && !FAR;
+    TX.yard = pbrT('tex/ai/dv2_yard.jpg', true);
+    TX.yard2 = pbrT(wetCourtyard ? 'tex/ai/dv_birch_soil.jpg' : 'tex/ai/dv2_yard2.jpg', true);
+    // Берёзовый опад (Higgsfield). Зеркальное повторение стыкует края снимка.
+    if (wetCourtyard) TX.yard2.wrapS = TX.yard2.wrapT = THREE.MirroredRepeatWrapping;
     TX.asph = pbrT(wetCourtyard ? 'tex/ai/dv_wet_asphalt.webp' : 'tex/ai/dv2_asph.jpg', true);
     TX.walk = pbrT(wetCourtyard ? 'tex/ai/dv_wet_concrete.webp' : 'tex/ai/dv2_walk.jpg', true);
     TX.sand = pbrT('tex/ai/dv2_dirt.jpg', true); TX.grass = pbrT('tex/ai/dv2_grass.jpg', true);
