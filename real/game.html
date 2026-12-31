@@ -20,6 +20,28 @@ canvas{display:block}
 #touch{display:none}.tb{position:fixed;width:64px;height:64px;border-radius:50%;background:#0006;border:2px solid #fff5;color:#fff;font-size:22px;display:grid;place-items:center;z-index:5}
 #stick{position:fixed;left:28px;bottom:70px;width:130px;height:130px;border-radius:50%;border:2px solid #fff3;background:#0003;z-index:5}
 #knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:#fff4}
+#cab,#taxi button,#taxi a{font:600 15px system-ui;cursor:pointer;border:none;border-radius:10px;padding:11px 15px;background:#ffca58;color:#1c2330;text-decoration:none}
+#cab{position:fixed;left:14px;top:15px;z-index:6;box-shadow:0 3px 15px #10152055}
+#taxi{color:#f3f5f7;background:#15202e;border:none;border-radius:18px;padding:16px;box-sizing:border-box;width:min(940px,97vw);height:min(790px,96dvh);max-height:97dvh;max-width:98vw}
+#taxi[open]{display:flex;flex-direction:column;gap:12px}
+#taxi::backdrop{background:#07101bd4}
+#taxi header,#taxi footer{display:flex;align-items:center;gap:12px}
+#taxi strong{font-size:21px;margin-right:auto}
+#taxi a{background:transparent;color:#9aceff;padding:6px}
+#taxi #leaveTaxi,#zoom button{background:#2a394b;color:#fff}
+#finder,#chart{position:relative}
+#destination{width:100%;padding:12px;box-sizing:border-box;font:16px system-ui;border:0;border-radius:9px;user-select:text;touch-action:manipulation}
+#matches{position:absolute;top:100%;left:0;right:0;max-height:34dvh;background:#203044;overflow:auto;touch-action:pan-y;z-index:2;border-radius:0 0 10px 10px;box-shadow:0 10px 15px #0005}
+#taxi #matches button{display:block;width:100%;color:#fff;background:none;text-align:left;border-radius:0;border-bottom:1px solid #ffffff20;touch-action:pan-y}
+#taxi #matches button:hover,#taxi #matches button:focus{background:#405778}
+#chart{flex:1;min-height:80px;overflow:hidden;border-radius:10px}
+#cityMap{width:100%;height:100%;cursor:crosshair;touch-action:none}
+#zoom{position:absolute;top:9px;right:9px;display:grid;gap:5px}
+#chart small{position:absolute;bottom:0;left:0;background:#101b28d9;padding:3px 6px;font-size:10px;pointer-events:none}
+#summary{flex:1;font-size:14px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.45}
+#order:disabled{opacity:.42;cursor:default}
+@media(max-width:550px),(max-height:500px){#taxi{padding:9px}#taxi[open]{gap:6px}#taxi strong{font-size:17px}#taxi a,#summary{font-size:12px}#taxi button{padding:8px 11px}#cab{font-size:13px;padding:11px}}
+body.riding #touch,body.riding #drBtn{display:none!important}
 </style></head><body>
 <div id="hud"><span id="clk">ноябрь · 14:50</span><br><span id="mode" style="font-weight:400;font-size:12px;opacity:.7">пешком</span></div>
 <canvas id="mm" width="340" height="340"></canvas>
@@ -27,12 +49,20 @@ canvas{display:block}
 <div id="toast"></div><div id="credit">карта: © участники OpenStreetMap (ODbL)</div>
 <div id="touch"><div id="stick"><div id="knob"></div></div>
   <button class="tb" id="tRun" style="right:24px;bottom:110px">🏃</button><button class="tb" id="tBike" style="right:24px;bottom:30px">🚲</button><button class="tb" id="tMap" style="right:104px;bottom:30px">🗺</button></div>
+<button id="cab" hidden>T · Такси</button>
+<dialog id="taxi">
+  <header><strong>Куда едем?</strong><a id="google" target="_blank" rel="noopener noreferrer">Google Карты ↗</a><button id="leaveTaxi" aria-label="Закрыть">✕</button></header>
+  <div id="finder"><input id="destination" placeholder="Улица, адрес или координаты" autocomplete="off" aria-label="Место назначения"><div id="matches" hidden></div></div>
+  <section id="chart"><canvas id="cityMap"></canvas><div id="zoom"><button id="plus">+</button><button id="minus">−</button><button id="homeMap" aria-label="Моё положение">◎</button></div><small>© участники OpenStreetMap · ODbL</small></section>
+  <footer><div id="summary" aria-live="polite"></div><button id="order" disabled>Поехать</button></footer>
+</dialog>
 <div id="travel"><h2>КУДА ПОЙТИ</h2><input id="q" placeholder="адрес или название: «Героев Тулы», «школа», «Магнит»…"><div id="pls"></div><button class="b b2" id="tClose">Закрыть</button></div>
 <div id="start"><h1>НАСТОЯЩИЙ ВОЛГОГРАД</h1>
 <p>Тракторозаводский район по настоящей карте: каждый дом стоит на своём месте, у каждого — его адрес. Посёлок ГЭС, Героев Тулы, школы, садики, гаражи, дачи — и дорога до Спартановки. Ноябрь, 14:50.</p>
-<p style="font-size:13px;opacity:.6">WASD — идти · Shift — бег · B — велосипед · M/🗺 — куда пойти · G — дрон · Esc — в меню<br>на телефоне: джойстик слева, обзор — пальцем справа</p>
+<p style="font-size:13px;opacity:.6">WASD — идти · Shift — бег · B — велосипед · T — такси · M/🗺 — куда пойти · G — дрон · Esc — в меню<br>на телефоне: джойстик слева, обзор — пальцем справа</p>
 <div><button class="b" id="play">Загрузка карты…</button><button class="b b2" id="back">← Меню</button></div></div>
 <!--THREE-->
+<script src="res/volga.js"></script>
 <script>
 (async () => {
 'use strict';
@@ -180,6 +210,7 @@ function drawMap() { const W = mm.width, S = W / 2 / 160; mg.clearRect(0, 0, W, 
   nearTiles((T) => { for (const a of T.a || []) { mg.fillStyle = a.k === 'water' ? '#4a6a8a' : a.k === 'dacha' ? '#4a5a3a' : a.k === 'wood' || a.k === 'park' ? '#3a5a3a' : null; if (!mg.fillStyle || mg.fillStyle === '#000000') continue; poly(a.p); mg.fill(); }
     mg.strokeStyle = '#d8d0b8'; mg.lineCap = 'round'; for (const r of T.r || []) { mg.lineWidth = Math.max(1.5, r.w); mg.beginPath(); for (let i = 0; i < r.p.length; i += 2) i ? mg.lineTo(r.p[i], r.p[i + 1]) : mg.moveTo(r.p[i], r.p[i + 1]); mg.stroke(); }
     for (const b of T.b || []) { mg.fillStyle = /Героев Тулы, 13$/.test(b.a || '') ? '#ff7a59' : b.l >= 5 ? '#9aa4b4' : '#7a7468'; poly(b.p); mg.fill(); } });
+  taxi.mini(mg);
   mg.restore(); mg.fillStyle = '#ff2a4a'; mg.beginPath(); mg.moveTo(W / 2, W / 2 - 12); mg.lineTo(W / 2 + 8, W / 2 + 9); mg.lineTo(W / 2 - 8, W / 2 + 9); mg.fill();
   mg.fillStyle = '#fff'; mg.font = 'bold 22px system-ui'; mg.textAlign = 'center'; const nx = W / 2 - Math.sin(P.yaw) * (W / 2 - 18), ny = W / 2 - Math.cos(P.yaw) * (W / 2 - 18); mg.fillText('С', nx, ny + 8); }
 function poly(p) { mg.beginPath(); for (let i = 0; i < p.length; i += 2) i ? mg.lineTo(p[i], p[i + 1]) : mg.moveTo(p[i], p[i + 1]); mg.closePath(); }
@@ -195,13 +226,29 @@ function openTravel() { if (document.pointerLockElement) document.exitPointerLoc
 $('q').addEventListener('input', travelList); $('q').addEventListener('keydown', (e) => e.stopPropagation()); $('tClose').onclick = () => ($('travel').style.display = 'none');
 // ---------- управление ----------
 const keys = {};
+function taxiAction(){
+  if(!started||$('travel').style.display==='block'||$('taxi').open)return;
+  if(taxi.active){taxi.stop();return;}
+  if(window.__drone?.on) __drone.stop('Дрон вернулся.');
+  for(const k in keys)keys[k]=false;
+  stick.x=stick.y=0;stick.id=look.id=-1;$('knob').style.transform='';
+  taxi.open();
+}
+$('cab').onclick=taxiAction;
+addEventListener('keydown',e=>{
+  if($('taxi').open){e.stopImmediatePropagation();return;}
+  if(!started)return;
+  if(e.code==='KeyT'||(taxi.active&&e.code==='Escape')){
+    e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)taxiAction();
+  }else if(taxi.active&&['KeyB','KeyM','KeyG'].includes(e.code))e.stopImmediatePropagation();
+},true);
 addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code === 'KeyB') toggleBike(); if (e.code === 'KeyM') openTravel(); if (e.code === 'Escape') { if ($('travel').style.display === 'block') $('travel').style.display = 'none'; else window.__esc(); } });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
-const cv = renderer.domElement; cv.addEventListener('click', () => { if (started && !TOUCH && document.pointerLockElement !== cv) cv.requestPointerLock && cv.requestPointerLock(); });
+const cv = renderer.domElement; cv.addEventListener('click', () => { if (started && !TOUCH && document.pointerLockElement !== cv) cv.requestPointerLock && cv.requestPointerLock()?.catch(()=>{}); });
 addEventListener('mousemove', (e) => { if (document.pointerLockElement === cv && !(window.__drone && __drone.on)) { P.yaw -= e.movementX * 0.0022; P.pitch = Math.max(-1.4, Math.min(1.4, P.pitch - e.movementY * 0.0022)); } });
 const stick = { id: -1, x: 0, y: 0, cx: 0, cy: 0 }, look = { id: -1, x: 0, y: 0 };
 if (TOUCH) { $('touch').style.display = 'block';
-  addEventListener('pointerdown', (e) => { if (!started || e.target.closest('#travel') || e.target.id === 'drBtn' || e.target.classList.contains('drT')) return; if (e.target.id === 'tRun') { run = !run; e.target.style.background = run ? '#e0a83a99' : '#0006'; return; } if (e.target.id === 'tBike') { toggleBike(); return; } if (e.target.id === 'tMap') { openTravel(); return; }
+  addEventListener('pointerdown', (e) => { if (!started || e.target.closest('#cab,#taxi') || e.target.closest('#travel') || e.target.id === 'drBtn' || e.target.classList.contains('drT')) return; if (e.target.id === 'tRun') { run = !run; e.target.style.background = run ? '#e0a83a99' : '#0006'; return; } if (e.target.id === 'tBike') { toggleBike(); return; } if (e.target.id === 'tMap') { openTravel(); return; }
     if (e.clientX < innerWidth * 0.42 && stick.id < 0) { stick.id = e.pointerId; stick.cx = e.clientX; stick.cy = e.clientY; } else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; } });
   addEventListener('pointermove', (e) => { if (e.pointerId === stick.id) { stick.x = Math.max(-1, Math.min(1, (e.clientX - stick.cx) / 55)); stick.y = Math.max(-1, Math.min(1, (e.clientY - stick.cy) / 55)); $('knob').style.transform = `translate(${stick.x * 40}px,${stick.y * 40}px)`; }
     if (e.pointerId === look.id && !(window.__drone && __drone.on)) { P.yaw -= (e.clientX - look.x) * 0.005; P.pitch = Math.max(-1.4, Math.min(1.4, P.pitch - (e.clientY - look.y) * 0.005)); look.x = e.clientX; look.y = e.clientY; } });
@@ -221,19 +268,35 @@ const DRONE = window.makeDrone ? window.makeDrone({ canvas: renderer.domElement,
   setCam: (x, y, z, yaw, pitch, roll) => { camera.position.set(x, y, z); camera.rotation.set(pitch, yaw, roll); }, ac: () => AC, out: () => master }) : null;
 // ---------- цикл ----------
 let started = false, last = performance.now(), clock = 0, whereT = 0, plateT = 0, mapT = 0, lastStep = 0;
+const taxi=createVolgaTaxi({
+  data:DATA,player:P,places:PLACES,addresses:ADDR,toXZ,scene,camera,blocked,
+  coords:p=>(LAT0-p.z/KZ).toFixed(6)+', '+(LON0+p.x/KX).toFixed(6),
+  sound:()=>{audio();if(AC?.state==='suspended')AC.resume();return [AC,master];},
+  board(){
+    bike=run=false;$('tRun').style.background='';stream(true);
+    document.body.classList.add('riding');
+    if(!TOUCH)cv.requestPointerLock?.()?.catch(()=>{});
+  },
+  finish(text){
+    document.body.classList.remove('riding');$('mode').textContent='пешком';toast(text,4800);
+  }
+});
 function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt; if (started) tick(dt); renderer.render(scene, camera); if (DRONE) DRONE.after(); requestAnimationFrame(frame); }
 function tick(dt) {
+  if($('taxi').open)return;
+  taxi.move(dt);
   const DR = DRONE && DRONE.on;
   let fx = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, sx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + stick.x;
   const l = Math.hypot(fx, sx); if (l > 1) { fx /= l; sx /= l; }
-  if (!DR && l > 0.05) { const sp = (bike ? 9 : keys.ShiftLeft || keys.ShiftRight || run ? 5.5 : 2.3) * dt; const c = Math.cos(P.yaw), s = Math.sin(P.yaw);
+  if (!taxi.active && !DR && l > 0.05) { const sp = (bike ? 9 : keys.ShiftLeft || keys.ShiftRight || run ? 5.5 : 2.3) * dt; const c = Math.cos(P.yaw), s = Math.sin(P.yaw);
     const dx = (-s * fx + c * sx) * sp, dz = (-c * fx - s * sx) * sp; if (!blocked(P.x + dx, P.z)) P.x += dx; if (!blocked(P.x, P.z + dz)) P.z += dz; P.bob += dt * (bike ? 4 : 7) * Math.min(1, l);
     if (P.bob - lastStep > Math.PI && !bike) { lastStep = P.bob; step(0.18); } }
   stream(false);
   const cxp = DR ? DRONE.x : P.x, czp = DR ? DRONE.z : P.z;
   ground.position.set(Math.round(cxp / 7) * 7, 0, Math.round(czp / 7) * 7);
   sun.position.set(cxp - 40, 80, czp - 30); sun.target.position.set(cxp, 0, czp);
-  if (!DR || !DRONE.update()) { camera.position.set(P.x, (bike ? 1.75 : 1.64) + Math.sin(P.bob) * (bike ? 0.01 : 0.03), P.z); camera.rotation.set(P.pitch + Math.sin(clock * 0.7) * 0.003, P.yaw + Math.sin(clock * 0.45) * 0.003, Math.sin(P.bob * 0.5) * 0.004); }
+  if(taxi.active)taxi.follow();
+  else if (!DR || !DRONE.update()) { camera.position.set(P.x, (bike ? 1.75 : 1.64) + Math.sin(P.bob) * (bike ? 0.01 : 0.03), P.z); camera.rotation.set(P.pitch + Math.sin(clock * 0.7) * 0.003, P.yaw + Math.sin(clock * 0.45) * 0.003, Math.sin(P.bob * 0.5) * 0.004); }
   whereT -= dt; if (whereT < 0) { whereT = 0.4; updWhere(); }
   plateT -= dt; if (plateT < 0) { plateT = 0.8; updPlates(); }
   mapT -= dt; if (mapT < 0) { mapT = 0.15; drawMap(); }
@@ -243,7 +306,7 @@ function tick(dt) {
 stream(true); camera.position.set(P.x, 1.64, P.z); camera.rotation.set(P.pitch, P.yaw, 0);
 requestAnimationFrame((t) => { last = t; frame(t); });
 const ready = () => { if (done >= pend) { $('play').textContent = 'Выйти во двор'; } else { $('play').textContent = 'Загрузка… ' + Math.round(done / Math.max(1, pend) * 100) + '%'; setTimeout(ready, 200); } }; ready();
-$('play').onclick = () => { started = true; $('start').style.display = 'none'; audio(); if (!TOUCH && cv.requestPointerLock) cv.requestPointerLock(); updWhere(); toast('ул. Героев Тулы, 13. Ноябрь, 14:50.', 3000); };
+$('play').onclick = () => { started = true; $('cab').hidden=false; $('start').style.display = 'none'; audio(); if (!TOUCH && cv.requestPointerLock) cv.requestPointerLock()?.catch(()=>{}); updWhere(); toast('ул. Героев Тулы, 13. Ноябрь, 14:50.', 3000); };
 $('back').onclick = () => window.__esc();
 window.__esc = () => { if (window.__drone && __drone.on) { __drone.stop('Дрон вернулся.'); return 'drone'; } location.href = 'index.html'; return 'menu'; };
 window.__real = { P, tiles, DATA, go, PLACES, ADDR, tick: (n, dt) => { for (let i = 0; i < n; i++) tick(dt || 1 / 30); } };
