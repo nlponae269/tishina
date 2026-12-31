@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Последнее письмо — Тишина</title>
+<link rel="preload" href="res/pochta.glb?v=facades" as="fetch" crossorigin>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#151b19;color:#f8ecd8;font:16px/1.5 system-ui,sans-serif}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:absolute;top:0;left:0;right:0;padding:max(14px,env(safe-area-inset-top)) 18px 22px;background:linear-gradient(#101512e8,transparent);pointer-events:none}
+header strong{display:block;font-size:clamp(21px,4vw,36px);line-height:1.15;letter-spacing:-.04em}
+a{color:#ffdc9e;text-underline-offset:.2em;pointer-events:auto}
+#reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:#ffe4ae;border-radius:50%;box-shadow:0 0 0 2px #14201b8c;pointer-events:none}
+#prompt{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;margin:0;padding:7px 12px;color:#ffdc9e;background:#111713e8;pointer-events:none}
+#start{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(ellipse,#10171250,#101712e8)}
+.intro,dialog{width:min(100%,520px);border:1px solid #e4d4b852;padding:clamp(16px,5vw,34px);background:#17201bea;color:inherit}
+h1,h2{margin:0;line-height:1.14;letter-spacing:-.045em}
+h1{font-size:clamp(35px,8vw,60px)}
+h2{font-size:30px}
+#intro-text{margin-bottom:12px}
+#instructions{color:#d9dccf;font-size:14px}
+button,input{font:inherit;min-height:44px;border:1px solid #aeb9a480;background:#2c352d;color:inherit;padding:8px 12px}
+button{cursor:pointer}
+button:hover,#play{background:#ffdc9e;color:#17140d}
+:focus-visible{outline:2px solid #ffdc9e;outline-offset:3px}
+#play{font-weight:750}
+#play:disabled{opacity:.6;cursor:wait}
+#start a{display:inline-block;margin-left:10px}
+dialog{max-width:calc(100% - 24px)}
+dialog::backdrop{background:#101512b8}
+#code{width:7ch}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#feedback{margin:0 0 12px}
+#touch{display:none;position:absolute;inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;justify-content:space-between;align-items:end;pointer-events:none}
+#touch div{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+#touch button{pointer-events:auto;touch-action:none;padding:0;background:#131916d9}
+#touch button[data-move="w"]{grid-column:2}
+#touch button[data-move="a"]{grid-column:1}
+#touch #use{min-width:100px;padding-inline:8px}
+@media(any-pointer:coarse){#touch:not([hidden]){display:flex}#prompt{bottom:111px}}
+</style>
+<script type="importmap">{"imports":{"three":"./garages/vendor/three/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="scene"></div>
+<header><a href="index.html">← К мирам</a><strong>Последнее письмо</strong></header>
+<div id="reticle" hidden></div>
+<p id="prompt" hidden></p>
+<div id="touch" hidden>
+  <div aria-label="Движение">
+    <button data-move="w" aria-label="Вперёд">↑</button>
+    <button data-move="a" aria-label="Влево">←</button>
+    <button data-move="s" aria-label="Назад">↓</button>
+    <button data-move="d" aria-label="Вправо">→</button>
+  </div>
+  <button id="use" type="button">Осмотреть</button>
+</div>
+<section id="start" aria-labelledby="chapter-title">
+  <div class="intro">
+    <h1 id="chapter-title">Последнее письмо</h1>
+    <p id="intro-text"></p>
+    <p id="instructions">WASD — движение · мышь или стрелки — обзор · E — осмотреть</p>
+    <p id="loading" role="status">Загрузка сортировочной…</p>
+    <button id="play" type="button" disabled>Войти в сортировочную</button>
+    <a href="index.html">К мирам</a>
+  </div>
+</section>
+<dialog id="detail" aria-labelledby="detail-title">
+  <h2 id="detail-title"></h2>
+  <p id="detail-text"></p>
+  <form id="unlock" hidden>
+    <label for="code">Номер квартиры</label>
+    <input id="code" inputmode="numeric" pattern="[0-9]{2}" title="Две цифры" maxlength="2" required>
+    <button type="submit">Открыть ящик</button>
+  </form>
+  <p id="feedback" role="status" hidden></p>
+  <button id="close" type="button">Вернуться в комнату</button>
+</dialog>
+<script id="story" type="application/json">
+{
+  "intro": "В почтовом отделении осталась одна недоставленная открытка. На штемпеле — 14:50, на конверте — твой адрес.",
+  "clues": [
+    [
+      "Журнал доставки",
+      "Последняя доставленная открытка прошла через ячейку 13. Следующая осталась в сортировочной."
+    ],
+    [
+      "Конверт",
+      "На конверте написано «Героев Тулы, 13». Ниже карандашом выведено «квартира 47»."
+    ],
+    [
+      "Часы",
+      "Стрелки остановились в 14:50. Под стеклом застряла записка: «Если часы встали, ищи письмо по адресу»."
+    ]
+  ],
+  "ending": "«Я оставила тебе свет в прихожей. Если будешь возвращаться поздно, просто постучи. Мама». Ты забираешь открытку. За окном капля наконец срывается с карниза."
+}
+</script>
+<script type="module" src="res/pochta.js?v=facades"></script>
+</body>
+</html>

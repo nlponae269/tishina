@@ -1,0 +1,283 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Тишина</title>
+<style>
+:root{--a1:#ff7a59;--a2:#7b5cff;--ink:#f2eee6;--dim:rgba(242,238,230,.62);--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.2,.9,.25,1.2)}
+:root{--signal:#ffd591;--surface:#101519;--line:#c5dbe12b}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0f12;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+#ui{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
+#top{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:13px clamp(16px,3vw,48px);
+  border-bottom:1px solid var(--line);background:#101519}
+.logo{margin-right:auto;font-size:clamp(20px,3vw,32px);font-weight:900;letter-spacing:.16em;line-height:1;text-indent:.04em}
+.prog{display:flex;align-items:center;gap:9px;color:#c5d2d7;font-size:10px;letter-spacing:.08em}
+.bar{width:clamp(40px,6vw,90px);height:3px;background:#d6edf12a}
+.bar i{display:block;width:100%;height:100%;background:var(--signal);transform-origin:left;transform:scaleX(0);transition:transform .65s var(--ease)}
+#far{font:600 10px system-ui;letter-spacing:.18em;color:var(--dim);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:7px 12px;cursor:pointer;transition:transform .25s var(--spring),background .3s,color .3s}
+#far.on{color:#fff;background:linear-gradient(90deg,#ff6a3d,#c22a6a);border-color:transparent}
+#far:active,#go:active,#gfx:active{transform:scale(.93)}
+#gfx{font:600 10px system-ui;letter-spacing:.18em;color:#fff;background:linear-gradient(90deg,#3a7bd5,#9b4dff);border:0;border-radius:20px;padding:8px 13px;cursor:pointer;transition:transform .25s var(--spring)}
+#gfx.auto{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--dim)}
+.age-choice{display:flex;align-items:center;gap:7px;color:#c5d2d7;font-size:12px}
+.age-choice select,#outing{border:1px solid #63727a;background:#192126;color:#f2eee6;font:inherit;padding:6px 9px}
+#outing{min-height:46px;padding:10px 16px;margin-top:8px;font-weight:650}
+#outing:hover{border-color:var(--signal)}
+#top .mus{position:static!important}
+#deck{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,25vw,390px);min-height:0}
+#hero{position:relative;overflow:hidden;isolation:isolate;display:grid;align-items:end;min-height:460px;background:#161c20}
+.scene,.scene::after,#grade{position:absolute;inset:0;pointer-events:none}
+.scene{background-position:center 46%;background-size:cover;opacity:0;transform:scale(1.055);transition:opacity .55s ease,transform 1.05s var(--ease)}
+.scene.on{opacity:1;transform:scale(1)}
+.scene::after{content:"";background:linear-gradient(180deg,#0b0f1226 5%,transparent 23%,#080b10b0 58%,#080b10 100%),linear-gradient(90deg,#090b10a3,transparent 85%)}
+#grade{background:radial-gradient(ellipse at 82% 15%,color-mix(in srgb,var(--a1) 27%,transparent),transparent 65%);mix-blend-mode:screen}
+#hero-copy{position:relative;width:min(100%,760px);padding:clamp(24px,6vw,100px)}
+#htag{margin:0 0 7px;color:var(--signal);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+#htag:empty,#hstat:empty{display:none}
+#hname{margin:0;font:900 clamp(36px,7vw,118px)/.91 system-ui,sans-serif;letter-spacing:-.075em;text-wrap:balance;overflow-wrap:anywhere}
+#hdesc{margin:18px 0 0;max-width:49ch;color:#ecedf0;font-size:clamp(14px,1.35vw,18px)}
+#hstat{margin-top:8px;color:var(--signal);font-size:13px}
+#go{display:inline-flex;align-items:center;gap:30px;margin-top:24px;padding:10px 16px;min-height:46px;border:1px solid transparent;
+  background:var(--signal);color:#171410;font-weight:800;transition:background .2s,transform .25s var(--spring)}
+#go:hover{background:#ffebc7}
+#go b{font-size:19px}
+#worlds{position:relative;min-width:0;background:var(--surface);border-left:1px solid var(--line);padding:clamp(14px,2.4vw,36px);
+  display:flex;flex-direction:column;justify-content:center}
+#worlds-title{margin:0 0 12px;font-size:18px;line-height:1.15;letter-spacing:.035em}
+#strip{display:flex;flex-direction:column;gap:7px;max-height:calc(100svh - 160px);overflow:auto;
+  padding:4px;scrollbar-width:thin;scrollbar-color:#78898f transparent}
+#ui button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.t{position:relative;display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:11px;flex-shrink:0;
+  min-height:51px;padding:0 10px 0 0;border:1px solid var(--line);background:#ffffff07;color:#e6edef;text-align:left;
+  transition:border-color .25s,background .25s}
+.t .im{display:grid;place-items:center;align-self:stretch;background:#20292e center/cover no-repeat;color:#f5ddb1;font-size:20px}
+.t .nm{padding:6px 0;font-size:clamp(10px,1vw,13px);line-height:1.2;font-weight:730;overflow-wrap:anywhere}
+.t:hover{border-color:#dbe5e79c}
+.t.sel{border-color:var(--signal);background:#ffd5911c;color:#ffe4b9}
+.t.sel::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--signal)}
+body:not(.more) .t.more{display:none}
+.t.tm .im::before{content:"+"}
+.t.tm[aria-expanded="true"] .im::before{content:"−"}
+#hint{margin:10px 0 0;color:#aab8bf;font-size:11px}
+#cover{position:fixed;inset:0;z-index:100;pointer-events:none;background:#070a0d;opacity:0;display:grid;place-items:center;padding:20px;text-align:center}
+#big{opacity:0;color:#f5e4c9;font:850 clamp(28px,6vw,78px)/1 system-ui,sans-serif;letter-spacing:.08em;overflow-wrap:anywhere}
+body.go #cover{animation:curtain .8s var(--ease) both}
+body.go #big{animation:arrival .75s var(--ease) .12s both}
+body.go .scene.on{transform:scale(1.13)}
+@keyframes curtain{to{opacity:1}}
+@keyframes arrival{from{opacity:0;transform:scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:740px){
+  #deck{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
+  #hero{min-height:clamp(340px,59svh,540px)}
+  #hero-copy{padding:24px 18px}
+  #hname{font-size:clamp(39px,10vw,76px)}
+  #hdesc{margin-top:12px}
+  #go{margin-top:15px}
+  #worlds{border-left:0;border-top:1px solid var(--line);padding:12px 14px}
+  #strip{flex-direction:row;max-height:none;scroll-snap-type:x proximity}
+  .t{display:flex;flex-direction:column;align-items:stretch;gap:0;flex:0 0 106px;padding:0;scroll-snap-align:start}
+  .t .im{min-height:51px}
+  .t .nm{padding:7px;min-height:27px}
+  .t.sel::after{inset:0 0 auto;width:auto;height:3px}
+  .prog{order:1;width:100%}
+}
+@media(min-width:741px) and (max-height:540px){
+  #hero{min-height:320px}
+  #hero-copy{padding-block:24px}
+  #hname{font-size:clamp(36px,6vw,68px)}
+  #strip{max-height:max(180px,calc(100svh - 138px))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  body.go #cover,body.go #big{opacity:1}
+}
+</style></head><body>
+<div id="ui">
+  <header id="top"><div class="logo">ТИШИНА</div><div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div><label class="age-choice">Возраст героя <select id="age"></select></label><button id="far"></button><button id="gfx" class="pill"></button></header>
+  <main id="deck">
+    <section id="hero" aria-labelledby="hname">
+      <div id="bgA" class="scene" aria-hidden="true"></div>
+      <div id="bgB" class="scene" aria-hidden="true"></div>
+      <div id="grade" aria-hidden="true"></div>
+      <div id="hero-copy">
+        <p id="htag"></p>
+        <h1 id="hname"></h1>
+        <p id="hdesc"></p>
+        <div id="hstat"></div>
+        <button id="go" type="button">Войти в мир <b aria-hidden="true">→</b></button>
+        <button id="outing" type="button" hidden></button>
+      </div>
+    </section>
+    <aside id="worlds">
+      <h2 id="worlds-title">Миры</h2>
+      <nav id="strip" aria-labelledby="worlds-title"></nav>
+      <p id="hint">Стрелки для выбора · Enter для входа</p>
+    </aside>
+  </main>
+</div>
+<div id="cover" aria-hidden="true"><div id="big"></div></div>
+<!--MUSIC-->
+<script>
+const IMG = /*THUMBS*/{}, BLUR = /*BLUR*/{};
+const its = (w, ic) => () => { const n = +ls(w + '_items') || 0; return n ? `${ic} ${n}` : ''; };
+const WORLDS = [
+  { id: 'pochta', name: 'ПОСЛЕДНЕЕ ПИСЬМО', tag: 'Основная история', desc: 'В пустой почте осталась одна открытка. На штемпеле 14:50, на конверте твой адрес.', image: 'res/pochta.webp', stat: () => ls('pochta_done') === '1' ? 'Письмо прочитано' : '' },
+  { id: 'dvory', name: 'ДВОРЫ', tag: 'Основная история', desc: 'Волгоград, улица Героев Тулы, 13. Ты вернулся из школы, но ключа нет, а домофон молчит. Дождь уже прошёл, и на часах всё ещё 14:50.', stat: () => { const c = Math.min(12, +ls('dvory_cards') || 0), m = +ls('dvory_mand') || 0; return (c ? `✉ ${c}/12 ` : '') + (m ? `🌰 ${m}` : ''); } },
+  { id: 'alt', name: 'ALTERNATIVE', tag: 'Аномальный мир', desc: 'Двор залит красным светом. Часы идут назад, дома висят в воздухе, а безликие двигаются, когда ты отводишь взгляд.', stat: () => '' },
+  { id: 'tishina', name: 'ТИШИНА', desc: 'Волга, осень, костёр. Горы, лес, брошенные деревни. 10 записок.', stat: () => '' },
+  { id: 'tropa', name: 'ТРОПА', desc: 'Бесконечная тропа вдоль трассы. Туман, тополя, магазины с монетами.', stat: () => { const m = +ls('tropa_money') || 0; return m ? `🪙 ${m}` : ''; } },
+  { id: 'vorota', name: 'ВОРОТА', desc: 'Дачный участок без конца. Найди ворота. Яблоки, груши, малина.', stat: () => { try { const f = JSON.parse(ls('vorota_fruit') || '{}'); const s = (f.apple || 0) + (f.pear || 0) + (f.plum || 0); return s || f.rasp ? `🍎 ${s} · малина ${f.rasp || 0}` : ''; } catch (e) { return ''; } } },
+  { id: 'dom', name: 'ДОМ', desc: 'Тёмный дом без выхода. Двери, лестницы, мусор. Выход — в окно.', stat: () => { const t = +ls('dom_trash') || 0; return t ? `🗑 ${t}` : ''; } },
+  { id: 'podezd', name: 'ПОДЪЕЗД', desc: 'Лестница вверх и вниз без конца. Стучи в двери — не откроют.', stat: () => { const t = +ls('podezd_trash') || 0; return t ? `🗑 ${t}` : ''; } },
+  { id: 'garages', name: 'ГАРАЖИ', tag: 'Отдельная игра · хоррор', url: 'garages/index.html', desc: 'Отдельная игра. Ночь, дождь, гаражный кооператив. Ты здесь не один — продержись как можно дольше.', stat: () => { const b = +ls('best') || 0; return b ? `⏱ ${Math.floor(b)} с` : ''; } },
+  { id: 'zima', name: 'АНОМАЛЬНАЯ ЗИМА', desc: 'Метель, малиновое небо, фонари. Чужие следы куда-то ведут.', stat: its('zima', '🧤') },
+  { id: 'ostanovka', name: 'ОСТАНОВКА', desc: 'Остановка с мозаикой каждые 300 м. ПАЗик увезёт — неизвестно куда.', stat: its('ostanovka', '🎫') },
+  { id: 'shkola', name: 'ШКОЛА', desc: 'Коридоры, классы, «Наши отличники». Звонок звенит — никто не выходит.', stat: its('shkola', '🎒') },
+  { id: 'bolnica', name: 'ПОЛИКЛИНИКА', desc: 'Кафель, кушетки, табло зовёт не тебя. Найди кабинет с талона.', stat: its('bolnica', '👟') },
+  { id: 'metro', name: 'МЕТРО', desc: 'Пустая станция, люстры, мрамор. Поезд увезёт в другой мир.', stat: its('metro', '🪙') },
+  { id: 'magazin', name: 'УНИВЕРСАМ', desc: 'Ночной магазин, гудят лампы. Собери всё по списку.', stat: its('magazin', '🛒') },
+  { id: 'plyazh', name: 'ПЛЯЖ', desc: 'Осенняя Волга. Лодки, грибки, бутылки с записками. Вода — как зеркало.', stat: its('plyazh', '🐚') },
+  { id: 'lager', name: 'ПИОНЕРЛАГЕРЬ', desc: 'Ночь, корпуса, гипсовый пионер. Горн из громкоговорителя.', stat: its('lager', '⭐') },
+  { id: 'pole', name: 'ПОЛЕ', desc: 'Поле без края и одна ЛЭП. Будка трансформатора открыта.', stat: its('pole', '💠') },
+  { id: 'elektrichka', name: 'ЭЛЕКТРИЧКА', desc: 'Бесконечный поезд. Каждая станция — другой мир.', stat: () => '' },
+  { id: 'realgorod', name: 'НАСТОЯЩИЙ ВОЛГОГРАД', desc: 'Тракторозаводский район по настоящей карте: каждый дом на своём месте и с настоящим адресом. Героев Тулы, школы, садики, дачи — дойди до Спартановки.', stat: () => '' },
+  { id: 'tramvay', name: 'ТРАМ𒀱Й', desc: 'Обычный вечерний трамвай. Сиденья, поручни, диктор объявляет остановки. Выйти можно на любой — только далеко не уходи.', stat: () => '' },
+  { id: 'voditel', name: 'ВОДИТЕЛЬ', desc: 'Ночь, мокрое стекло, город без конца. Едешь мимо витрин и светофоров. Остановись — можно выйти и зайти в магазин.', stat: () => '' },
+  { id: 'nastroyki', name: 'НАСТРОЙКИ', desc: 'Телефон, в котором меню настроек никогда не кончается. Чем глубже лезешь — тем страннее пункты.', stat: () => { const d = +ls('ui_maxdepth') || 0; return d ? `глубина ${d}` : ''; } },
+  { id: 'stroyka', name: 'СТРОЙКА', desc: 'Плиты, арматура, туман внизу. Упадёшь — проснёшься в подъезде.', stat: its('stroyka', '⛑') },
+].map((w) => Object.assign({ url: w.id + '.html' }, w));
+const KEYW = ['dvory', 'tishina', 'tropa', 'dom', 'podezd', 'ostanovka', 'shkola', 'bolnica', 'metro', 'magazin', 'plyazh', 'lager', 'pole', 'elektrichka', 'stroyka', 'zima'].filter((w) => w !== 'vorota');
+function keysTxt() { let k = []; try { k = JSON.parse(ls('dream_keys') || '[]'); } catch (e) {} const n = KEYW.filter((w) => k.includes(w)).length; return ls('dream_done') ? 'ты проснулся · сон пройден' : `ключи от ворот: ${n} / ${KEYW.length}` + (n >= KEYW.length ? ' — ворота ждут' : ''); }
+function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+const PAL = { realgorod: ['#7ab0ff', '#ff7a59'], tramvay: ['#ffb030', '#d8281e'], voditel: ['#ff9a40', '#ff2a4a'], nastroyki: ['#7ab0ff', '#a05ae0'], alt: ['#ff2a1a', '#3a0000'], dvory: ['#ff7a59', '#7b5cff'], tishina: ['#e8a96d', '#3d8ab8'], tropa: ['#b9d4a0', '#5a7a9a'], vorota: ['#d8e05a', '#e0566b'], dom: ['#d88a3a', '#4a3a9a'], podezd: ['#3fd8e0', '#2a5ad8'], garages: ['#ff3b3b', '#8a1aff'],
+  zima: ['#ff4fc8', '#2be0e0'], ostanovka: ['#f0a030', '#3a6ad8'], shkola: ['#3a9ae8', '#e8c840'], bolnica: ['#5ae0c0', '#7ab0ff'], metro: ['#e8b84a', '#c82a3a'], magazin: ['#ff5a5a', '#ffd040'], plyazh: ['#4ac0f0', '#f0c890'], lager: ['#ff5040', '#4060c0'],
+  pole: ['#f8c840', '#4aa0f0'], elektrichka: ['#4ae070', '#4ab0e0'], stroyka: ['#ff8a20', '#8a9aa8'] };
+const pal = (id) => PAL[id] || ['#d9b45a', '#5a7ad9'], $ = (id) => document.getElementById(id), root = document.documentElement;
+// главные миры — Дворы и Подъезд; остальные спрятаны в «Ещё миры»
+const MAIN = ['dvory', 'podezd', 'alt', 'pochta']; WORLDS.sort((a, b) => (MAIN.includes(b.id) ? 1 : 0) - (MAIN.includes(a.id) ? 1 : 0) || MAIN.indexOf(a.id) - MAIN.indexOf(b.id));
+const strip = $('strip'), N = WORLDS.length, TILES = [];
+// лента
+WORLDS.forEach((w, i) => {
+  const t = document.createElement('button');
+  t.type = 'button';
+  t.className = 't';
+  t.innerHTML = `<span class="im" style="background-image:url(${w.image || IMG[w.id] || ''})"></span><span class="nm">${w.name}</span>`;
+  if (!MAIN.includes(w.id)) t.classList.add('more');
+  t.onclick = () => { if (sel === i) enter(i); else select(i, true); }; strip.appendChild(t); TILES.push(t); });
+{ const tm = document.createElement('button'); tm.type = 'button'; tm.className = 't tm'; tm.innerHTML = `<span class="im" aria-hidden="true"></span><span class="nm">Ещё миры</span>`;
+  strip.insertBefore(tm, TILES[MAIN.length]); }
+const moreButton = strip.querySelector('.tm');
+function showMoreWorlds(expanded) {
+  document.body.classList.toggle('more', expanded);
+  moreButton.setAttribute('aria-expanded', String(expanded));
+  moreButton.querySelector('.nm').textContent = expanded ? 'Свернуть' : 'Ещё миры';
+}
+moreButton.onclick = () => {
+  const expanded = !document.body.classList.contains('more');
+  showMoreWorlds(expanded);
+  if (!expanded && !MAIN.includes(WORLDS[sel].id)) select(0, true);
+};
+const vis = () => TILES.map((t, i) => i).filter((i) => document.body.classList.contains('more') || MAIN.includes(WORLDS[i].id));
+function step(direction, focusedTile) {
+  const visible = vis();
+  const current = visible.indexOf(focusedTile < 0 ? sel : focusedTile);
+  select(visible[(current + direction + visible.length) % visible.length], true);
+  if (focusedTile >= 0) TILES[sel].focus({ preventScroll: true });
+}
+// прогресс ключей, Far Lands
+function keysN() { let k = []; try { k = JSON.parse(ls('dream_keys') || '[]'); } catch (e) {} return KEYW.filter((w) => k.includes(w)).length; }
+function refreshTop() { const n = keysN(), done = ls('dream_done'); let ac = ''; try { const s = JSON.parse(ls('ach_state') || '{}'); const c = Object.keys(s.ach || {}).length; if (c) ac = ` · ДНЕВНИК ${c} / ${s.total || 31}`; } catch (e) {} $('ptxt').textContent = (done ? 'СОН ПРОЙДЕН' : `КЛЮЧИ ${n} / ${KEYW.length}`) + ac; requestAnimationFrame(() => ($('pbar').style.transform = `scaleX(${done ? 1 : n / KEYW.length})`)); }
+const far = $('far'); function farTxt() { const on = ls('farlands') === '1'; far.textContent = on ? 'FAR LANDS · ВКЛ' : 'FAR LANDS'; far.classList.toggle('on', on); }
+const gfx = $('gfx'); function gfxTxt() { const u = (ls('gfx') || 'ultra') === 'ultra'; gfx.textContent = u ? 'ГРАФИКА · УЛЬТРА' : 'ГРАФИКА · АВТО'; gfx.classList.toggle('auto', !u); }
+gfx.onclick = () => { try { localStorage.setItem('gfx', (ls('gfx') || 'ultra') === 'ultra' ? 'auto' : 'ultra'); } catch (e) {} gfxTxt(); }; gfxTxt();
+far.onclick = () => { try { localStorage.setItem('farlands', ls('farlands') === '1' ? '0' : '1'); } catch (e) {} farTxt(); }; farTxt(); refreshTop();
+// выбор мира
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let sel = Math.max(0, WORLDS.findIndex((w) => w.id === ls('menu_last')));
+let activeScene = $('bgB');
+let titleMotion;
+showMoreWorlds(!MAIN.includes(WORLDS[sel].id));
+const age = $('age'), outing = $('outing');
+for (let n = 3; n <= 17; n++) age.add(new Option(n + (n < 5 ? ' года' : ' лет'), n));
+age.value = ls('hero_age') || '10';
+if (!age.value) age.value = '10';
+function updateOuting() {
+  outing.textContent = +age.value < 7 ? 'К воротам детсада' : 'К воротам школы № 121';
+}
+age.onchange = () => {
+  try { localStorage.setItem('hero_age', age.value); } catch (e) {}
+  updateOuting();
+};
+updateOuting();
+outing.onclick = () => enter(sel, +age.value < 7 ? 'sadik' : 'school121');
+function select(i, scroll) {
+  sel = (i + N) % N; const w = WORLDS[sel], [a1, a2] = pal(w.id);
+  TILES.forEach((tile, index) => {
+    tile.classList.toggle('sel', index === sel);
+    if (index === sel) tile.setAttribute('aria-current', 'true');
+    else tile.removeAttribute('aria-current');
+  });
+  root.style.setProperty('--a1', a1); root.style.setProperty('--a2', a2);
+  const nextScene = activeScene === $('bgA') ? $('bgB') : $('bgA');
+  nextScene.style.backgroundImage = `url(${w.image || IMG[w.id] || BLUR[w.id] || ''})`;
+  activeScene.classList.remove('on');
+  nextScene.classList.add('on');
+  activeScene = nextScene;
+  outing.hidden = w.id !== 'dvory';
+  $('htag').textContent = w.tag || '';
+  $('hname').textContent = w.name;
+  $('hdesc').textContent = w.desc;
+  $('hstat').textContent = w.stat();
+  titleMotion?.cancel();
+  if (!reducedMotion.matches && $('hero-copy').animate) {
+    titleMotion = $('hero-copy').animate(
+      [{ opacity: 0, transform: 'translateY(17px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 540, easing: 'cubic-bezier(.16,1,.3,1)' }
+    );
+  }
+  if (scroll) TILES[sel].scrollIntoView({
+    behavior: reducedMotion.matches ? 'instant' : 'smooth',
+    inline: 'nearest',
+    block: 'nearest',
+  });
+}
+function enter(i, visit) {
+  const w = WORLDS[i];
+  if (document.body.classList.contains('go')) return;
+  try { localStorage.setItem('menu_last', w.id); } catch (e) {}
+  const url = new URL(w.url, location.href);
+  if (w.id === 'dvory') {
+    url.searchParams.set('age', age.value);
+    if (visit) url.searchParams.set('visit', visit);
+  }
+  try { localStorage.setItem('hero_age', age.value); } catch (e) {}
+  $('big').textContent = visit ? outing.textContent : w.name;
+  document.body.classList.add('go');
+  setTimeout(() => { location.href = url.href; }, reducedMotion.matches ? 0 : 870);
+}
+$('go').onclick = () => enter(sel);
+addEventListener('keydown', (e) => {
+  if (e.target === age || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const focusedTile = TILES.indexOf(e.target);
+  const onButton = e.target instanceof Element && e.target.closest('button');
+  if (onButton && focusedTile < 0) return;
+
+  if (e.code === 'ArrowRight' || e.code === 'ArrowDown') {
+    e.preventDefault();
+    step(1, focusedTile);
+  } else if (e.code === 'ArrowLeft' || e.code === 'ArrowUp') {
+    e.preventDefault();
+    step(-1, focusedTile);
+  } else if (!onButton && (e.code === 'Enter' || e.code === 'Space')) {
+    e.preventDefault();
+    enter(sel);
+  }
+});
+if (matchMedia('(pointer:coarse)').matches) $('hint').textContent = 'Листай миры · повторное нажатие открывает мир';
+select(sel, !MAIN.includes(WORLDS[sel].id));
+// кнопка музыки — в верхнюю панель
+setTimeout(() => { const mb = [...document.querySelectorAll('body>button')].find((b) => b.style.zIndex === '99'); if (mb) { mb.classList.add('mus'); $('top').insertBefore(mb, $('top').firstChild); } }, 50);
+addEventListener('pageshow', () => { document.body.classList.remove('go'); refreshTop(); $('hstat').textContent = WORLDS[sel].stat(); });
+</script>
+</body></html>
