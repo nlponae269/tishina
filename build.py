@@ -47,3 +47,6 @@ print('voditel.html (мир «Водитель»)')
 print('tramvay.html (мир «ТРАМ𒀱Й»)')
 (root / 'realgorod.html').write_text((root / 'real/game.html').read_text(encoding='utf-8').replace('<!--THREE-->', '<script>' + three + '</script><script>' + (root / 'src/drone.js').read_text(encoding='utf-8') + '</script>'), encoding='utf-8')
 print('realgorod.html (мир «Настоящий Волгоград», данные real/data.json)')
+
+from interface import install
+install(root)
