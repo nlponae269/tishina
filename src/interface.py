@@ -2,7 +2,7 @@
 from pathlib import Path
 
 def install(root):
-    pages = [p for p in root.glob('*.html') if p.name != 'mac.html']
+    pages = [p for p in root.glob('*.html') if p.name not in ('mac.html', 'world-editor.html')]
     for p in pages + [root / 'garages/index.html']:
         if not p.exists():
             continue
