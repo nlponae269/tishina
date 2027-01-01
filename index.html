@@ -91,7 +91,7 @@ body.go .scene.on{transform:scale(1.13)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   body.go #cover,body.go #big{opacity:1}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="res/interface.css"><script defer src="res/interface.js"></script></head><body>
 <div id="ui">
   <header id="top"><div class="logo">ТИШИНА</div><div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt"></span></div><label class="age-choice">Возраст героя <select id="age"></select></label><button id="far"></button><button id="gfx" class="pill"></button></header>
   <main id="deck">
@@ -225,7 +225,8 @@ const gfx = $('gfx'); function gfxTxt() { const u = (ls('gfx') || 'ultra') === '
 gfx.onclick = () => { try { localStorage.setItem('gfx', (ls('gfx') || 'ultra') === 'ultra' ? 'auto' : 'ultra'); } catch (e) {} gfxTxt(); }; gfxTxt();
 far.onclick = () => { try { localStorage.setItem('farlands', ls('farlands') === '1' ? '0' : '1'); } catch (e) {} farTxt(); }; farTxt(); refreshTop();
 // выбор мира
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = {get matches(){return motionQuery.matches || document.documentElement.classList.contains('still');}};
 let sel = Math.max(0, WORLDS.findIndex((w) => w.id === ls('menu_last')));
 let activeScene = $('bgB');
 let titleMotion;
@@ -262,7 +263,7 @@ function select(i, scroll) {
   $('hdesc').textContent = w.desc;
   $('hstat').textContent = w.stat();
   titleMotion?.cancel();
-  if (!reducedMotion.matches && $('hero-copy').animate) {
+  if (!reducedMotion.matches && !document.body.classList.contains('film') && $('hero-copy').animate) {
     titleMotion = $('hero-copy').animate(
       [{ opacity: 0, transform: 'translateY(17px)' }, { opacity: 1, transform: 'translateY(0)' }],
       { duration: 540, easing: 'cubic-bezier(.16,1,.3,1)' }

@@ -193,7 +193,8 @@ const gfx = $('gfx'); function gfxTxt() { const u = (ls('gfx') || 'ultra') === '
 gfx.onclick = () => { try { localStorage.setItem('gfx', (ls('gfx') || 'ultra') === 'ultra' ? 'auto' : 'ultra'); } catch (e) {} gfxTxt(); }; gfxTxt();
 far.onclick = () => { try { localStorage.setItem('farlands', ls('farlands') === '1' ? '0' : '1'); } catch (e) {} farTxt(); }; farTxt(); refreshTop();
 // выбор мира
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = {get matches(){return motionQuery.matches || document.documentElement.classList.contains('still');}};
 let sel = Math.max(0, WORLDS.findIndex((w) => w.id === ls('menu_last')));
 let activeScene = $('bgB');
 let titleMotion;
@@ -230,7 +231,7 @@ function select(i, scroll) {
   $('hdesc').textContent = w.desc;
   $('hstat').textContent = w.stat();
   titleMotion?.cancel();
-  if (!reducedMotion.matches && $('hero-copy').animate) {
+  if (!reducedMotion.matches && !document.body.classList.contains('film') && $('hero-copy').animate) {
     titleMotion = $('hero-copy').animate(
       [{ opacity: 0, transform: 'translateY(17px)' }, { opacity: 1, transform: 'translateY(0)' }],
       { duration: 540, easing: 'cubic-bezier(.16,1,.3,1)' }
