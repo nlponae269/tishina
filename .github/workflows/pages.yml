@@ -2,7 +2,7 @@ name: Deploy game to GitHub Pages
 on:
   push:
     branches: [main, claude/procedural-world-generation-2uyvij]
-    paths: ["*.html", "garages/**", "res/**", "real/data.json", .github/workflows/pages.yml]
+    paths: ["*.html", "garages/**", "editor/**", "res/**", "real/data.json", .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,11 +19,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Validate world editor
+        run: |
+          python3 editor/validate.py
+          node --input-type=module --check < editor/main.js
+          node --input-type=module --check < editor/assets.js
       - name: Prepare site
         run: |
           mkdir _site
           mkdir -p _site/real && cp real/data.json _site/real/
-          cp *.html _site/ && cp -r garages res _site/
+          cp *.html _site/ && cp -r garages res editor _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

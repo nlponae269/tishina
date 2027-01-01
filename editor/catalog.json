@@ -1,0 +1,2044 @@
+{
+  "objects": [
+    {
+      "id": "p:panel",
+      "name": "Панельная девятиэтажка",
+      "category": "Здания",
+      "kind": "primitive",
+      "key": "panel"
+    },
+    {
+      "id": "p:school",
+      "name": "Школа",
+      "category": "Здания",
+      "kind": "primitive",
+      "key": "school"
+    },
+    {
+      "id": "p:garage",
+      "name": "Гараж",
+      "category": "Здания",
+      "kind": "primitive",
+      "key": "garage"
+    },
+    {
+      "id": "p:house",
+      "name": "Дачный дом",
+      "category": "Здания",
+      "kind": "primitive",
+      "key": "house"
+    },
+    {
+      "id": "p:road",
+      "name": "Дорога",
+      "category": "Улица",
+      "kind": "primitive",
+      "key": "road"
+    },
+    {
+      "id": "p:path",
+      "name": "Тротуар",
+      "category": "Улица",
+      "kind": "primitive",
+      "key": "path"
+    },
+    {
+      "id": "p:fence",
+      "name": "Забор",
+      "category": "Улица",
+      "kind": "primitive",
+      "key": "fence"
+    },
+    {
+      "id": "p:bench",
+      "name": "Скамейка",
+      "category": "Улица",
+      "kind": "primitive",
+      "key": "bench"
+    },
+    {
+      "id": "p:busstop",
+      "name": "Остановка",
+      "category": "Улица",
+      "kind": "primitive",
+      "key": "busstop"
+    },
+    {
+      "id": "p:tree",
+      "name": "Дерево",
+      "category": "Природа",
+      "kind": "primitive",
+      "key": "tree"
+    },
+    {
+      "id": "p:bottle",
+      "name": "Стеклянная бутылка",
+      "category": "Мелочи",
+      "kind": "primitive",
+      "key": "bottle"
+    },
+    {
+      "id": "p:note",
+      "name": "Записка",
+      "category": "Мелочи",
+      "kind": "primitive",
+      "key": "note"
+    },
+    {
+      "id": "p:apple",
+      "name": "Яблоко",
+      "category": "Мелочи",
+      "kind": "primitive",
+      "key": "apple"
+    },
+    {
+      "id": "p:coin",
+      "name": "Монета",
+      "category": "Мелочи",
+      "kind": "primitive",
+      "key": "coin"
+    },
+    {
+      "id": "p:chair",
+      "name": "Стул",
+      "category": "Интерьер",
+      "kind": "primitive",
+      "key": "chair"
+    },
+    {
+      "id": "p:table",
+      "name": "Стол",
+      "category": "Интерьер",
+      "kind": "primitive",
+      "key": "table"
+    },
+    {
+      "id": "p:door",
+      "name": "Дверь",
+      "category": "Интерьер",
+      "kind": "primitive",
+      "key": "door"
+    },
+    {
+      "id": "p:wall",
+      "name": "Стена",
+      "category": "Геометрия",
+      "kind": "primitive",
+      "key": "wall"
+    },
+    {
+      "id": "p:floor",
+      "name": "Плита пола",
+      "category": "Геометрия",
+      "kind": "primitive",
+      "key": "floor"
+    },
+    {
+      "id": "p:cube",
+      "name": "Куб",
+      "category": "Геометрия",
+      "kind": "primitive",
+      "key": "cube"
+    },
+    {
+      "id": "p:sphere",
+      "name": "Сфера",
+      "category": "Геометрия",
+      "kind": "primitive",
+      "key": "sphere"
+    },
+    {
+      "id": "p:lamp",
+      "name": "Фонарь",
+      "category": "Улица",
+      "kind": "primitive",
+      "key": "lamp"
+    },
+    {
+      "id": "p:train",
+      "name": "Вагон электрички",
+      "category": "Транспорт",
+      "kind": "primitive",
+      "key": "train"
+    },
+    {
+      "id": "p:bed",
+      "name": "Кровать",
+      "category": "Интерьер",
+      "kind": "primitive",
+      "key": "bed"
+    },
+    {
+      "id": "m:cardboard_box_01",
+      "key": "cardboard_box_01",
+      "name": "Картонная коробка",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/cardboard_box_01_diff_1k.jpg"
+    },
+    {
+      "id": "m:concrete_road_barrier",
+      "key": "concrete_road_barrier",
+      "name": "Бетонный блок",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/concrete_road_barrier_diff_1k.jpg"
+    },
+    {
+      "id": "m:covered_car",
+      "key": "covered_car",
+      "name": "Автомобиль под чехлом",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/covered_car_diff_1k.jpg"
+    },
+    {
+      "id": "m:exterior_aircon_unit",
+      "key": "exterior_aircon_unit",
+      "name": "Кондиционер",
+      "kind": "model",
+      "category": "Модели игры"
+    },
+    {
+      "id": "m:lightbulb_01",
+      "key": "lightbulb_01",
+      "name": "Лампочка",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/lightbulb_01_diff_1k.jpg"
+    },
+    {
+      "id": "m:metal_trash_can",
+      "key": "metal_trash_can",
+      "name": "Мусорный бак",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/metal_trash_can_diff_1k.jpg"
+    },
+    {
+      "id": "m:modular_electricity_poles",
+      "key": "modular_electricity_poles",
+      "name": "Электрический столб",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/modular_electricity_poles_diff_1k.jpg"
+    },
+    {
+      "id": "m:modular_metal_gutter",
+      "key": "modular_metal_gutter",
+      "name": "Водосток",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/modular_metal_gutter_diff_1k.jpg"
+    },
+    {
+      "id": "m:old_tyre",
+      "key": "old_tyre",
+      "name": "Старая шина",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/old_tyre_diff_1k.jpg"
+    },
+    {
+      "id": "m:plastic_crate_01",
+      "key": "plastic_crate_01",
+      "name": "Пластиковый ящик",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/plastic_crate_01_diff_1k.jpg"
+    },
+    {
+      "id": "m:power_box_01",
+      "key": "power_box_01",
+      "name": "Электрощит",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/power_box_01_diff_1k.jpg"
+    },
+    {
+      "id": "m:qcar_normalcar1",
+      "key": "qcar_normalcar1",
+      "name": "Легковая машина 1",
+      "kind": "car",
+      "category": "Модели игры"
+    },
+    {
+      "id": "m:qcar_normalcar2",
+      "key": "qcar_normalcar2",
+      "name": "Легковая машина 2",
+      "kind": "car",
+      "category": "Модели игры"
+    },
+    {
+      "id": "m:qcar_suv",
+      "key": "qcar_suv",
+      "name": "Внедорожник",
+      "kind": "car",
+      "category": "Модели игры"
+    },
+    {
+      "id": "m:qcar_taxi",
+      "key": "qcar_taxi",
+      "name": "Такси",
+      "kind": "car",
+      "category": "Модели игры"
+    },
+    {
+      "id": "m:rollershutter_door",
+      "key": "rollershutter_door",
+      "name": "Рольставни",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/rollershutter_door_diff_1k.jpg"
+    },
+    {
+      "id": "m:security_light",
+      "key": "security_light",
+      "name": "Прожектор",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/security_light_diff_1k.jpg"
+    },
+    {
+      "id": "m:shrub_02",
+      "key": "shrub_02",
+      "name": "Куст",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/shrub_02_diff_1k_rgba.png"
+    },
+    {
+      "id": "m:trashbag",
+      "key": "trashbag",
+      "name": "Мешок мусора",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/trashbag_diff_1k.jpg"
+    },
+    {
+      "id": "m:utility_box_02",
+      "key": "utility_box_02",
+      "name": "Коммунальный шкаф",
+      "kind": "model",
+      "category": "Модели игры",
+      "thumb": "res/mdl/tex/utility_box_02_diff_1k.jpg"
+    },
+    {
+      "id": "f:barrel_03",
+      "key": "barrel_03",
+      "name": "Бочка",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:cardboard_box_01",
+      "key": "cardboard_box_01",
+      "name": "Картонная коробка",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:cement_bag",
+      "key": "cement_bag",
+      "name": "Мешок цемента",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:concrete_road_barrier",
+      "key": "concrete_road_barrier",
+      "name": "Бетонный блок",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:covered_car",
+      "key": "covered_car",
+      "name": "Автомобиль под чехлом",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:metal_jerrycan",
+      "key": "metal_jerrycan",
+      "name": "Канистра",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:old_tyre",
+      "key": "old_tyre",
+      "name": "Старая шина",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:plastic_crate_01",
+      "key": "plastic_crate_01",
+      "name": "Пластиковый ящик",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:rusted_wheel_rim_01",
+      "key": "rusted_wheel_rim_01",
+      "name": "Колёсный диск",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:security_light",
+      "key": "security_light",
+      "name": "Прожектор",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:street_lamp_01",
+      "key": "street_lamp_01",
+      "name": "Уличный фонарь",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:trashbag",
+      "key": "trashbag",
+      "name": "Мешок мусора",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:utility_box_01",
+      "key": "utility_box_01",
+      "name": "Шкаф",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:water_manhole_cover",
+      "key": "water_manhole_cover",
+      "name": "Люк",
+      "kind": "fbx",
+      "category": "Гаражи"
+    },
+    {
+      "id": "f:wooden_crate_01",
+      "key": "wooden_crate_01",
+      "name": "Деревянный ящик",
+      "kind": "fbx",
+      "category": "Гаражи"
+    }
+  ],
+  "textures": [
+    {
+      "id": "res/mdl/tex/cardboard_box_01_arm_1k.jpg",
+      "name": "cardboard box 01 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/cardboard_box_01_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/cardboard_box_01_diff_1k.jpg",
+      "name": "cardboard box 01 diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/cardboard_box_01_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/cardboard_box_01_nor_gl_1k.jpg",
+      "name": "cardboard box 01 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/cardboard_box_01_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/concrete_road_barrier_arm_1k.jpg",
+      "name": "concrete road barrier arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/concrete_road_barrier_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/concrete_road_barrier_diff_1k.jpg",
+      "name": "concrete road barrier diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/concrete_road_barrier_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/concrete_road_barrier_nor_gl_1k.jpg",
+      "name": "concrete road barrier nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/concrete_road_barrier_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/covered_car_arm_1k.jpg",
+      "name": "covered car arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/covered_car_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/covered_car_diff_1k.jpg",
+      "name": "covered car diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/covered_car_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/covered_car_nor_gl_1k.jpg",
+      "name": "covered car nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/covered_car_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/exterior_aircon_unit_01_arm_1k.jpg",
+      "name": "exterior aircon unit 01 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/exterior_aircon_unit_01_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/exterior_aircon_unit_01_diff_1k.jpg",
+      "name": "exterior aircon unit 01 diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/exterior_aircon_unit_01_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/exterior_aircon_unit_01_nor_gl_1k.jpg",
+      "name": "exterior aircon unit 01 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/exterior_aircon_unit_01_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/exterior_aircon_unit_01_opacity_1k_rgba.png",
+      "name": "exterior aircon unit 01 opacity 1k rgba",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/exterior_aircon_unit_01_opacity_1k_rgba.png"
+    },
+    {
+      "id": "res/mdl/tex/exterior_aircon_unit_02_arm_1k.jpg",
+      "name": "exterior aircon unit 02 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/exterior_aircon_unit_02_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/exterior_aircon_unit_02_nor_gl_1k.jpg",
+      "name": "exterior aircon unit 02 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/exterior_aircon_unit_02_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/lightbulb_01_arm_1k.jpg",
+      "name": "lightbulb 01 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/lightbulb_01_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/lightbulb_01_diff_1k.jpg",
+      "name": "lightbulb 01 diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/lightbulb_01_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/lightbulb_01_nor_gl_1k.jpg",
+      "name": "lightbulb 01 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/lightbulb_01_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/metal_trash_can_arm_1k.jpg",
+      "name": "metal trash can arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/metal_trash_can_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/metal_trash_can_diff_1k.jpg",
+      "name": "metal trash can diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/metal_trash_can_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/metal_trash_can_nor_gl_1k.jpg",
+      "name": "metal trash can nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/metal_trash_can_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/modular_electricity_poles_arm_1k.jpg",
+      "name": "modular electricity poles arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/modular_electricity_poles_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/modular_electricity_poles_diff_1k.jpg",
+      "name": "modular electricity poles diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/modular_electricity_poles_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/modular_electricity_poles_nor_gl_1k.jpg",
+      "name": "modular electricity poles nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/modular_electricity_poles_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/modular_metal_gutter_arm_1k.jpg",
+      "name": "modular metal gutter arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/modular_metal_gutter_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/modular_metal_gutter_diff_1k.jpg",
+      "name": "modular metal gutter diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/modular_metal_gutter_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/modular_metal_gutter_nor_gl_1k.jpg",
+      "name": "modular metal gutter nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/modular_metal_gutter_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/old_tyre_arm_1k.jpg",
+      "name": "old tyre arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/old_tyre_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/old_tyre_diff_1k.jpg",
+      "name": "old tyre diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/old_tyre_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/old_tyre_nor_gl_1k.jpg",
+      "name": "old tyre nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/old_tyre_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/plastic_crate_01_arm_1k.jpg",
+      "name": "plastic crate 01 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/plastic_crate_01_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/plastic_crate_01_diff_1k.jpg",
+      "name": "plastic crate 01 diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/plastic_crate_01_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/plastic_crate_01_nor_gl_1k.jpg",
+      "name": "plastic crate 01 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/plastic_crate_01_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/power_box_01_arm_1k.jpg",
+      "name": "power box 01 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/power_box_01_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/power_box_01_diff_1k.jpg",
+      "name": "power box 01 diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/power_box_01_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/power_box_01_nor_gl_1k.jpg",
+      "name": "power box 01 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/power_box_01_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/rollershutter_door_arm_1k.jpg",
+      "name": "rollershutter door arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/rollershutter_door_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/rollershutter_door_diff_1k.jpg",
+      "name": "rollershutter door diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/rollershutter_door_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/rollershutter_door_nor_gl_1k.jpg",
+      "name": "rollershutter door nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/rollershutter_door_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/security_light_arm_1k.jpg",
+      "name": "security light arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/security_light_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/security_light_diff_1k.jpg",
+      "name": "security light diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/security_light_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/security_light_nor_gl_1k.jpg",
+      "name": "security light nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/security_light_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/shrub_02_arm_1k.jpg",
+      "name": "shrub 02 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/shrub_02_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/shrub_02_diff_1k_rgba.png",
+      "name": "shrub 02 diff 1k rgba",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/shrub_02_diff_1k_rgba.png"
+    },
+    {
+      "id": "res/mdl/tex/shrub_02_nor_gl_1k.jpg",
+      "name": "shrub 02 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/shrub_02_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/trashbag_arm_1k.jpg",
+      "name": "trashbag arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/trashbag_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/trashbag_diff_1k.jpg",
+      "name": "trashbag diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/trashbag_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/trashbag_nor_gl_1k.jpg",
+      "name": "trashbag nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/trashbag_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/utility_box_02_arm_1k.jpg",
+      "name": "utility box 02 arm 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/utility_box_02_arm_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/utility_box_02_diff_1k.jpg",
+      "name": "utility box 02 diff 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/utility_box_02_diff_1k.jpg"
+    },
+    {
+      "id": "res/mdl/tex/utility_box_02_nor_gl_1k.jpg",
+      "name": "utility box 02 nor gl 1k",
+      "kind": "texture",
+      "category": "Текстуры моделей",
+      "path": "res/mdl/tex/utility_box_02_nor_gl_1k.jpg"
+    },
+    {
+      "id": "res/tex/ai/alt_dom13.jpg",
+      "name": "alt dom13",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/alt_dom13.jpg"
+    },
+    {
+      "id": "res/tex/ai/alt_panel.jpg",
+      "name": "alt panel",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/alt_panel.jpg"
+    },
+    {
+      "id": "res/tex/ai/bark_birch.jpg",
+      "name": "bark birch",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/bark_birch.jpg"
+    },
+    {
+      "id": "res/tex/ai/bark_elm.jpg",
+      "name": "bark elm",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/bark_elm.jpg"
+    },
+    {
+      "id": "res/tex/ai/bark_poplar.jpg",
+      "name": "bark poplar",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/bark_poplar.jpg"
+    },
+    {
+      "id": "res/tex/ai/dom13_facade_atlas.jpg",
+      "name": "dom13 facade atlas",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dom13_facade_atlas.jpg"
+    },
+    {
+      "id": "res/tex/ai/dom13_facade_raw.png",
+      "name": "dom13 facade raw",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dom13_facade_raw.png"
+    },
+    {
+      "id": "res/tex/ai/dom13_facade_raw_v1.png",
+      "name": "dom13 facade raw v1",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dom13_facade_raw_v1.png"
+    },
+    {
+      "id": "res/tex/ai/dom13_facade_raw_v2.png",
+      "name": "dom13 facade raw v2",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dom13_facade_raw_v2.png"
+    },
+    {
+      "id": "res/tex/ai/dom13_facade_raw_v3.png",
+      "name": "dom13 facade raw v3",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dom13_facade_raw_v3.png"
+    },
+    {
+      "id": "res/tex/ai/dom13_facade_tile.jpg",
+      "name": "dom13 facade tile",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dom13_facade_tile.jpg"
+    },
+    {
+      "id": "res/tex/ai/door_derm.jpg",
+      "name": "door derm",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/door_derm.jpg"
+    },
+    {
+      "id": "res/tex/ai/door_derm_red.jpg",
+      "name": "door derm red",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/door_derm_red.jpg"
+    },
+    {
+      "id": "res/tex/ai/door_metal.jpg",
+      "name": "door metal",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/door_metal.jpg"
+    },
+    {
+      "id": "res/tex/ai/door_metal_grey.jpg",
+      "name": "door metal grey",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/door_metal_grey.jpg"
+    },
+    {
+      "id": "res/tex/ai/door_wood.jpg",
+      "name": "door wood",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/door_wood.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_asph.jpg",
+      "name": "dv2 asph",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_asph.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_brick.jpg",
+      "name": "dv2 brick",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_brick.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_brick_n.jpg",
+      "name": "dv2 brick n",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_brick_n.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_conc.jpg",
+      "name": "dv2 conc",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_conc.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_conc_n.jpg",
+      "name": "dv2 conc n",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_conc_n.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_dirt.jpg",
+      "name": "dv2 dirt",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_dirt.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_grass.jpg",
+      "name": "dv2 grass",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_grass.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_metal.jpg",
+      "name": "dv2 metal",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_metal.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_metal_n.jpg",
+      "name": "dv2 metal n",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_metal_n.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_paint.jpg",
+      "name": "dv2 paint",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_paint.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_paint_n.jpg",
+      "name": "dv2 paint n",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_paint_n.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_plank.jpg",
+      "name": "dv2 plank",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_plank.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_plank_n.jpg",
+      "name": "dv2 plank n",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_plank_n.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_slate.jpg",
+      "name": "dv2 slate",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_slate.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_slate_n.jpg",
+      "name": "dv2 slate n",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_slate_n.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_walk.jpg",
+      "name": "dv2 walk",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_walk.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_yard.jpg",
+      "name": "dv2 yard",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_yard.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv2_yard2.jpg",
+      "name": "dv2 yard2",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv2_yard2.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_asph.jpg",
+      "name": "dv asph",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_asph.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_ballast.jpg",
+      "name": "dv ballast",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_ballast.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_bench.jpg",
+      "name": "dv bench",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_bench.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_birch_soil.jpg",
+      "name": "dv birch soil",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_birch_soil.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_conc.jpg",
+      "name": "dv conc",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_conc.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_container.jpg",
+      "name": "dv container",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_container.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_curb_side.jpg",
+      "name": "dv curb side",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_curb_side.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_entr_door.jpg",
+      "name": "dv entr door",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_entr_door.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_garage_door.jpg",
+      "name": "dv garage door",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_garage_door.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_gaspipe.jpg",
+      "name": "dv gaspipe",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_gaspipe.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_graffiti.jpg",
+      "name": "dv graffiti",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_graffiti.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_grass.jpg",
+      "name": "dv grass",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_grass.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_kiosk.jpg",
+      "name": "dv kiosk",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_kiosk.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_leaves.jpg",
+      "name": "dv leaves",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_leaves.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_leaves_decal.png",
+      "name": "dv leaves decal",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_leaves_decal.png"
+    },
+    {
+      "id": "res/tex/ai/dv_manhole.png",
+      "name": "dv manhole",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_manhole.png"
+    },
+    {
+      "id": "res/tex/ai/dv_mosaic.jpg",
+      "name": "dv mosaic",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_mosaic.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_mud_wet.jpg",
+      "name": "dv mud wet",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_mud_wet.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_paving.jpg",
+      "name": "dv paving",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_paving.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_playground.jpg",
+      "name": "dv playground",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_playground.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_plinth.jpg",
+      "name": "dv plinth",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_plinth.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_po2.jpg",
+      "name": "dv po2",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_po2.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_prof.jpg",
+      "name": "dv prof",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_prof.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_roof.jpg",
+      "name": "dv roof",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_roof.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_walk.jpg",
+      "name": "dv walk",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_walk.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_wet_asphalt.webp",
+      "name": "dv wet asphalt",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_wet_asphalt.webp"
+    },
+    {
+      "id": "res/tex/ai/dv_wet_concrete.webp",
+      "name": "dv wet concrete",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_wet_concrete.webp"
+    },
+    {
+      "id": "res/tex/ai/dv_whitewash.jpg",
+      "name": "dv whitewash",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_whitewash.jpg"
+    },
+    {
+      "id": "res/tex/ai/dv_woodfence.jpg",
+      "name": "dv woodfence",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/dv_woodfence.jpg"
+    },
+    {
+      "id": "res/tex/ai/facade_5et.jpg",
+      "name": "facade 5et",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/facade_5et.jpg"
+    },
+    {
+      "id": "res/tex/ai/facade_brick2.jpg",
+      "name": "facade brick2",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/facade_brick2.jpg"
+    },
+    {
+      "id": "res/tex/ai/facade_sad.jpg",
+      "name": "facade sad",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/facade_sad.jpg"
+    },
+    {
+      "id": "res/tex/ai/facade_school.jpg",
+      "name": "facade school",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/facade_school.jpg"
+    },
+    {
+      "id": "res/tex/ai/ground_mud.jpg",
+      "name": "ground mud",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/ground_mud.jpg"
+    },
+    {
+      "id": "res/tex/ai/ground_mud_raw.png",
+      "name": "ground mud raw",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/ground_mud_raw.png"
+    },
+    {
+      "id": "res/tex/ai/lift_door.jpg",
+      "name": "lift door",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/lift_door.jpg"
+    },
+    {
+      "id": "res/tex/ai/lift_floor.jpg",
+      "name": "lift floor",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/lift_floor.jpg"
+    },
+    {
+      "id": "res/tex/ai/lift_panel.jpg",
+      "name": "lift panel",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/lift_panel.jpg"
+    },
+    {
+      "id": "res/tex/ai/lift_wall.jpg",
+      "name": "lift wall",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/lift_wall.jpg"
+    },
+    {
+      "id": "res/tex/ai/mailboxes.jpg",
+      "name": "mailboxes",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/mailboxes.jpg"
+    },
+    {
+      "id": "res/tex/ai/panel_atlas.jpg",
+      "name": "panel atlas",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/panel_atlas.jpg"
+    },
+    {
+      "id": "res/tex/ai/panel_raw_beige.png",
+      "name": "panel raw beige",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/panel_raw_beige.png"
+    },
+    {
+      "id": "res/tex/ai/panel_raw_lilac.png",
+      "name": "panel raw lilac",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/panel_raw_lilac.png"
+    },
+    {
+      "id": "res/tex/ai/panel_raw_white.png",
+      "name": "panel raw white",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/panel_raw_white.png"
+    },
+    {
+      "id": "res/tex/ai/pod_ceil.jpg",
+      "name": "pod ceil",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_ceil.jpg"
+    },
+    {
+      "id": "res/tex/ai/pod_chute.jpg",
+      "name": "pod chute",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_chute.jpg"
+    },
+    {
+      "id": "res/tex/ai/pod_floor.jpg",
+      "name": "pod floor",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_floor.jpg"
+    },
+    {
+      "id": "res/tex/ai/pod_floor2.jpg",
+      "name": "pod floor2",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_floor2.jpg"
+    },
+    {
+      "id": "res/tex/ai/pod_notices.jpg",
+      "name": "pod notices",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_notices.jpg"
+    },
+    {
+      "id": "res/tex/ai/pod_radiator.jpg",
+      "name": "pod radiator",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_radiator.jpg"
+    },
+    {
+      "id": "res/tex/ai/pod_shchitok.jpg",
+      "name": "pod shchitok",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_shchitok.jpg"
+    },
+    {
+      "id": "res/tex/ai/pod_steps.jpg",
+      "name": "pod steps",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/pod_steps.jpg"
+    },
+    {
+      "id": "res/tex/ai/podezd_wall_1.jpg",
+      "name": "podezd wall 1",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/podezd_wall_1.jpg"
+    },
+    {
+      "id": "res/tex/ai/podezd_wall_2.jpg",
+      "name": "podezd wall 2",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/podezd_wall_2.jpg"
+    },
+    {
+      "id": "res/tex/ai/podezd_wall_3.jpg",
+      "name": "podezd wall 3",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/podezd_wall_3.jpg"
+    },
+    {
+      "id": "res/tex/ai/podezd_wall_4.jpg",
+      "name": "podezd wall 4",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/podezd_wall_4.jpg"
+    },
+    {
+      "id": "res/tex/ai/podezd_wall_5.jpg",
+      "name": "podezd wall 5",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/podezd_wall_5.jpg"
+    },
+    {
+      "id": "res/tex/ai/podezd_wall_6.jpg",
+      "name": "podezd wall 6",
+      "kind": "texture",
+      "category": "Текстуры дворов",
+      "path": "res/tex/ai/podezd_wall_6.jpg"
+    },
+    {
+      "id": "res/tex/asphalt_02_arm.jpg",
+      "name": "asphalt 02 arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/asphalt_02_arm.jpg"
+    },
+    {
+      "id": "res/tex/asphalt_02_diff.jpg",
+      "name": "asphalt 02 diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/asphalt_02_diff.jpg"
+    },
+    {
+      "id": "res/tex/asphalt_02_nor.jpg",
+      "name": "asphalt 02 nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/asphalt_02_nor.jpg"
+    },
+    {
+      "id": "res/tex/asphalt_04_arm.jpg",
+      "name": "asphalt 04 arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/asphalt_04_arm.jpg"
+    },
+    {
+      "id": "res/tex/asphalt_04_diff.jpg",
+      "name": "asphalt 04 diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/asphalt_04_diff.jpg"
+    },
+    {
+      "id": "res/tex/asphalt_04_nor.jpg",
+      "name": "asphalt 04 nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/asphalt_04_nor.jpg"
+    },
+    {
+      "id": "res/tex/blue_plaster_weathered_arm.jpg",
+      "name": "blue plaster weathered arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/blue_plaster_weathered_arm.jpg"
+    },
+    {
+      "id": "res/tex/blue_plaster_weathered_diff.jpg",
+      "name": "blue plaster weathered diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/blue_plaster_weathered_diff.jpg"
+    },
+    {
+      "id": "res/tex/blue_plaster_weathered_nor.jpg",
+      "name": "blue plaster weathered nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/blue_plaster_weathered_nor.jpg"
+    },
+    {
+      "id": "res/tex/brick_wall_003_arm.jpg",
+      "name": "brick wall 003 arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/brick_wall_003_arm.jpg"
+    },
+    {
+      "id": "res/tex/brick_wall_003_diff.jpg",
+      "name": "brick wall 003 diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/brick_wall_003_diff.jpg"
+    },
+    {
+      "id": "res/tex/brick_wall_003_nor.jpg",
+      "name": "brick wall 003 nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/brick_wall_003_nor.jpg"
+    },
+    {
+      "id": "res/tex/brown_mud_dry_arm.jpg",
+      "name": "brown mud dry arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/brown_mud_dry_arm.jpg"
+    },
+    {
+      "id": "res/tex/brown_mud_dry_diff.jpg",
+      "name": "brown mud dry diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/brown_mud_dry_diff.jpg"
+    },
+    {
+      "id": "res/tex/brown_mud_dry_nor.jpg",
+      "name": "brown mud dry nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/brown_mud_dry_nor.jpg"
+    },
+    {
+      "id": "res/tex/chipped_concrete_arm.jpg",
+      "name": "chipped concrete arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/chipped_concrete_arm.jpg"
+    },
+    {
+      "id": "res/tex/chipped_concrete_diff.jpg",
+      "name": "chipped concrete diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/chipped_concrete_diff.jpg"
+    },
+    {
+      "id": "res/tex/chipped_concrete_nor.jpg",
+      "name": "chipped concrete nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/chipped_concrete_nor.jpg"
+    },
+    {
+      "id": "res/tex/concrete_floor_worn_001_arm.jpg",
+      "name": "concrete floor worn 001 arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/concrete_floor_worn_001_arm.jpg"
+    },
+    {
+      "id": "res/tex/concrete_floor_worn_001_diff.jpg",
+      "name": "concrete floor worn 001 diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/concrete_floor_worn_001_diff.jpg"
+    },
+    {
+      "id": "res/tex/concrete_floor_worn_001_nor.jpg",
+      "name": "concrete floor worn 001 nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/concrete_floor_worn_001_nor.jpg"
+    },
+    {
+      "id": "res/tex/drv/bb_bank.jpg",
+      "name": "bb bank",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/bb_bank.jpg"
+    },
+    {
+      "id": "res/tex/drv/bb_cat.jpg",
+      "name": "bb cat",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/bb_cat.jpg"
+    },
+    {
+      "id": "res/tex/drv/bb_road.jpg",
+      "name": "bb road",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/bb_road.jpg"
+    },
+    {
+      "id": "res/tex/drv/bb_svyaz.jpg",
+      "name": "bb svyaz",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/bb_svyaz.jpg"
+    },
+    {
+      "id": "res/tex/drv/car_hatch_r.png",
+      "name": "car hatch r",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_hatch_r.png"
+    },
+    {
+      "id": "res/tex/drv/car_hatch_s.png",
+      "name": "car hatch s",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_hatch_s.png"
+    },
+    {
+      "id": "res/tex/drv/car_sedan_f.png",
+      "name": "car sedan f",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_sedan_f.png"
+    },
+    {
+      "id": "res/tex/drv/car_sedan_r.png",
+      "name": "car sedan r",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_sedan_r.png"
+    },
+    {
+      "id": "res/tex/drv/car_sedan_s.png",
+      "name": "car sedan s",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_sedan_s.png"
+    },
+    {
+      "id": "res/tex/drv/car_suv_f.png",
+      "name": "car suv f",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_suv_f.png"
+    },
+    {
+      "id": "res/tex/drv/car_suv_r.png",
+      "name": "car suv r",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_suv_r.png"
+    },
+    {
+      "id": "res/tex/drv/car_suv_s.png",
+      "name": "car suv s",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_suv_s.png"
+    },
+    {
+      "id": "res/tex/drv/car_taxi_r.png",
+      "name": "car taxi r",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_taxi_r.png"
+    },
+    {
+      "id": "res/tex/drv/car_taxi_s.png",
+      "name": "car taxi s",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_taxi_s.png"
+    },
+    {
+      "id": "res/tex/drv/car_van_f.png",
+      "name": "car van f",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_van_f.png"
+    },
+    {
+      "id": "res/tex/drv/car_van_r.png",
+      "name": "car van r",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_van_r.png"
+    },
+    {
+      "id": "res/tex/drv/car_van_s.png",
+      "name": "car van s",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/car_van_s.png"
+    },
+    {
+      "id": "res/tex/drv/in_fridge.jpg",
+      "name": "in fridge",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/in_fridge.jpg"
+    },
+    {
+      "id": "res/tex/drv/in_shelves.jpg",
+      "name": "in shelves",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/in_shelves.jpg"
+    },
+    {
+      "id": "res/tex/drv/panel.jpg",
+      "name": "panel",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/panel.jpg"
+    },
+    {
+      "id": "res/tex/drv/shop_apteka.jpg",
+      "name": "shop apteka",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/shop_apteka.jpg"
+    },
+    {
+      "id": "res/tex/drv/shop_cvety.jpg",
+      "name": "shop cvety",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/shop_cvety.jpg"
+    },
+    {
+      "id": "res/tex/drv/shop_produkty.jpg",
+      "name": "shop produkty",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/shop_produkty.jpg"
+    },
+    {
+      "id": "res/tex/drv/shop_shaurma.jpg",
+      "name": "shop shaurma",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/shop_shaurma.jpg"
+    },
+    {
+      "id": "res/tex/drv/shop_super.jpg",
+      "name": "shop super",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/drv/shop_super.jpg"
+    },
+    {
+      "id": "res/tex/floor_tiles_06_arm.jpg",
+      "name": "floor tiles 06 arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/floor_tiles_06_arm.jpg"
+    },
+    {
+      "id": "res/tex/floor_tiles_06_diff.jpg",
+      "name": "floor tiles 06 diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/floor_tiles_06_diff.jpg"
+    },
+    {
+      "id": "res/tex/floor_tiles_06_nor.jpg",
+      "name": "floor tiles 06 nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/floor_tiles_06_nor.jpg"
+    },
+    {
+      "id": "res/tex/grey_plaster_arm.jpg",
+      "name": "grey plaster arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/grey_plaster_arm.jpg"
+    },
+    {
+      "id": "res/tex/grey_plaster_diff.jpg",
+      "name": "grey plaster diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/grey_plaster_diff.jpg"
+    },
+    {
+      "id": "res/tex/grey_plaster_nor.jpg",
+      "name": "grey plaster nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/grey_plaster_nor.jpg"
+    },
+    {
+      "id": "res/tex/hero/hero.png",
+      "name": "hero",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/hero/hero.png"
+    },
+    {
+      "id": "res/tex/hero/hero_yard.jpg",
+      "name": "hero yard",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/hero/hero_yard.jpg"
+    },
+    {
+      "id": "res/tex/painted_metal_shutter_arm.jpg",
+      "name": "painted metal shutter arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/painted_metal_shutter_arm.jpg"
+    },
+    {
+      "id": "res/tex/painted_metal_shutter_diff.jpg",
+      "name": "painted metal shutter diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/painted_metal_shutter_diff.jpg"
+    },
+    {
+      "id": "res/tex/painted_metal_shutter_nor.jpg",
+      "name": "painted metal shutter nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/painted_metal_shutter_nor.jpg"
+    },
+    {
+      "id": "res/tex/people/b0.png",
+      "name": "b0",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b0.png"
+    },
+    {
+      "id": "res/tex/people/b1.png",
+      "name": "b1",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b1.png"
+    },
+    {
+      "id": "res/tex/people/b2.png",
+      "name": "b2",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b2.png"
+    },
+    {
+      "id": "res/tex/people/b3.png",
+      "name": "b3",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b3.png"
+    },
+    {
+      "id": "res/tex/people/b4.png",
+      "name": "b4",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b4.png"
+    },
+    {
+      "id": "res/tex/people/b5.png",
+      "name": "b5",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b5.png"
+    },
+    {
+      "id": "res/tex/people/b6.png",
+      "name": "b6",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b6.png"
+    },
+    {
+      "id": "res/tex/people/b7.png",
+      "name": "b7",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/b7.png"
+    },
+    {
+      "id": "res/tex/people/bird0.png",
+      "name": "bird0",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/bird0.png"
+    },
+    {
+      "id": "res/tex/people/bird1.png",
+      "name": "bird1",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/bird1.png"
+    },
+    {
+      "id": "res/tex/people/bird2.png",
+      "name": "bird2",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/bird2.png"
+    },
+    {
+      "id": "res/tex/people/bird3.png",
+      "name": "bird3",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/bird3.png"
+    },
+    {
+      "id": "res/tex/people/p0.png",
+      "name": "p0",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p0.png"
+    },
+    {
+      "id": "res/tex/people/p1.png",
+      "name": "p1",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p1.png"
+    },
+    {
+      "id": "res/tex/people/p10.png",
+      "name": "p10",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p10.png"
+    },
+    {
+      "id": "res/tex/people/p11.png",
+      "name": "p11",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p11.png"
+    },
+    {
+      "id": "res/tex/people/p2.png",
+      "name": "p2",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p2.png"
+    },
+    {
+      "id": "res/tex/people/p3.png",
+      "name": "p3",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p3.png"
+    },
+    {
+      "id": "res/tex/people/p4.png",
+      "name": "p4",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p4.png"
+    },
+    {
+      "id": "res/tex/people/p5.png",
+      "name": "p5",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p5.png"
+    },
+    {
+      "id": "res/tex/people/p6.png",
+      "name": "p6",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p6.png"
+    },
+    {
+      "id": "res/tex/people/p7.png",
+      "name": "p7",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p7.png"
+    },
+    {
+      "id": "res/tex/people/p8.png",
+      "name": "p8",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p8.png"
+    },
+    {
+      "id": "res/tex/people/p9.png",
+      "name": "p9",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/people/p9.png"
+    },
+    {
+      "id": "res/tex/rusty_metal_arm.jpg",
+      "name": "rusty metal arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/rusty_metal_arm.jpg"
+    },
+    {
+      "id": "res/tex/rusty_metal_diff.jpg",
+      "name": "rusty metal diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/rusty_metal_diff.jpg"
+    },
+    {
+      "id": "res/tex/rusty_metal_nor.jpg",
+      "name": "rusty metal nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/rusty_metal_nor.jpg"
+    },
+    {
+      "id": "res/tex/withered_grass_arm.jpg",
+      "name": "withered grass arm",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/withered_grass_arm.jpg"
+    },
+    {
+      "id": "res/tex/withered_grass_diff.jpg",
+      "name": "withered grass diff",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/withered_grass_diff.jpg"
+    },
+    {
+      "id": "res/tex/withered_grass_nor.jpg",
+      "name": "withered grass nor",
+      "kind": "texture",
+      "category": "Материалы",
+      "path": "res/tex/withered_grass_nor.jpg"
+    }
+  ]
+}
