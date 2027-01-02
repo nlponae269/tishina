@@ -1,5 +1,14 @@
 (() => {
   'use strict';
+  // Register at the game's own directory, never replace an unrelated worker.
+  if (window === window.top && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    const base = new URL('../',document.currentScript.src);
+    const worker = new URL('tishina-cache.js',base);
+    navigator.serviceWorker.getRegistration(base).then(reg => {
+      if (reg?.scope === base.href && [reg.active,reg.waiting,reg.installing].some(w=>w && w.scriptURL!==worker.href)) return;
+      return navigator.serviceWorker.register(worker,{scope:base.href,updateViaCache:'none'});
+    }).catch(()=>{});
+  }
   const by = id => document.getElementById(id);
   const el = (tag, cls, label) => {
     const node = document.createElement(tag);
@@ -50,7 +59,9 @@
     const heading=el('h2','','Настройки игры');
     heading.id='options-title';
     config.setAttribute('aria-labelledby',heading.id);
-    config.append(heading,top.querySelector('.age-choice'),by('gfx'),by('far'),motion,close);
+    const storage=el('button','storage-open','Данные и кэш');
+    storage.onclick=()=>location.replace('storage.html');
+    config.append(heading,top.querySelector('.age-choice'),by('gfx'),by('far'),motion,storage,close);
     body.append(config);top.append(toggle);
     toggle.onclick=()=>config.showModal();
     close.onclick=()=>config.close();
