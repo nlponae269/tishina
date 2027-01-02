@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Данные и кэш · Тишина</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f5efe4;background:radial-gradient(ellipse at 85% 0%,#283637,transparent 58%),#0e1518;min-height:100svh;font:16px/1.5 system-ui,sans-serif}
+main{width:min(720px,92%);margin:auto;padding:clamp(22px,6vh,70px) 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin-bottom:clamp(24px,6vh,64px)}
+header strong{letter-spacing:.25em;font:600 19px Georgia,serif;letter-spacing:.25em}
+a{color:#f6cb83;text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font:400 clamp(36px,6vw,58px)/1.1 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:20px;line-height:1.28}
+p,details{color:#c6d1cf;font-size:15px;margin-top:12px}
+section,dialog{background:#162125;border:1px solid #ffffff24;border-radius:12px;padding:clamp(17px,3vw,26px)}
+section{margin-top:20px}
+button{font:650 15px system-ui;cursor:pointer;padding:12px 19px;background:#f6cb83;color:#171715;border:none;border-radius:6px;min-height:46px}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ffe4af;outline-offset:4px}
+section button,footer{margin-top:20px}
+#count{color:#ffdc9b;font-variant-numeric:tabular-nums}
+.danger{background:#482a29;color:#ffc1ab;border:1px solid #ad6355}
+#cancel{background:#344449;color:#fff}
+dialog{color:inherit;width:min(455px,92%);box-shadow:0 24px 120px #000b}
+dialog::backdrop{background:#040709cf}
+#result:not(:empty){border-left:3px solid #f6cb83;padding:9px 16px;margin-top:20px;background:#f6cb8312;white-space:pre-line}
+#result:focus{outline:none}
+details{margin:20px 2px}
+summary{cursor:pointer;color:#f6cb83}
+@media(max-width:500px){button{width:100%}footer{gap:9px}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px)}}}
+</style></head>
+<body><main>
+<header><strong>ТИШИНА</strong><a href="index.html" id="back">← В меню</a></header>
+<h1>Данные и кэш</h1>
+<p>Очистка действует только в этом браузере на этом устройстве. Сначала закройте другие вкладки игры и редактора.</p>
+<div id="result" role="status" tabindex="-1"></div>
+<section>
+<div class="row"><h2>Кэш всех миров</h2><span id="count">Проверяем…</span></div>
+<p>Удалит из кэша игры текстуры, модели, звуки, карты и другие загруженные ресурсы. При следующем входе нужные файлы загрузятся заново. Прогресс и проект редактора сохранятся.</p>
+<button id="cache">Очистить кэш</button>
+</section>
+<section>
+<h2>Полный сброс</h2>
+<p>Удалит кэш, ключи, находки, достижения, рекорды, настройки и локальный проект редактора со всеми импортированными файлами. Если проект нужен, сначала экспортируйте его.</p>
+<button id="reset" class="danger">Удалить все данные игры</button>
+</section>
+<details><summary>Как убрать старые копии из браузера?</summary>
+<p>Счётчик показывает только кэш, которым управляет игра. Браузер может отдельно хранить копии страниц и файлов, в том числе загруженные до обновления.</p>
+<p>Чтобы удалить и их, закройте игру и в настройках браузера откройте очистку данных просмотра. Выберите только кэшированные изображения и файлы за всё время. Это может затронуть кэш других сайтов. Пароли, историю и cookie для этого удалять не нужно.</p>
+<p>Скачанные вручную файлы и экспортированные проекты останутся на устройстве.</p>
+</details>
+<dialog id="confirm" aria-labelledby="question" aria-describedby="warning">
+<h2 id="question"></h2><p id="warning"></p>
+<footer><button id="cancel" autofocus>Отмена</button><button id="erase"></button></footer>
+</dialog>
+</main><script src="res/storage.js"></script></body></html>

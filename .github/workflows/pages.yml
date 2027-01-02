@@ -2,7 +2,7 @@ name: Deploy game to GitHub Pages
 on:
   push:
     branches: [main, claude/procedural-world-generation-2uyvij]
-    paths: ["*.html", "garages/**", "editor/**", "res/**", "real/data.json", .github/workflows/pages.yml]
+    paths: ["tishina-cache.js", "*.html", "garages/**", "editor/**", "res/**", "real/data.json", .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,9 @@ jobs:
           mkdir _site
           mkdir -p _site/real && cp real/data.json _site/real/
           cp *.html _site/ && cp -r garages res editor _site/
+          revision=$(git rev-parse HEAD:res HEAD:garages HEAD:editor HEAD:real | shasum | cut -c1-16)
+          sed "s/prefix + 'v1'/prefix + 'v1-$revision'/" tishina-cache.js > _site/tishina-cache.js
+          node --check _site/tishina-cache.js
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
